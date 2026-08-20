@@ -16,3 +16,6 @@ data/state.db
 
 # build artefacts
 frontend/dist/
+
+# typescript incremental build info
+frontend/tsconfig.tsbuildinfo

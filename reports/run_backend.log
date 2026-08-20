@@ -1,0 +1,50 @@
+INFO:     Started server process [53004]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8123 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55839 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55840 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59558 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60816 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60821 - "GET /signals?status=surfaced&limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60823 - "GET /signals?status=all&limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60825 - "GET /signals?status=all&limit=50&offset=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60827 - "GET /signals?status=all&limit=50&offset=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60829 - "GET /signals?status=all&q=semaglutide&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60831 - "GET /signals?status=all&q=semaglutide&limit=10&offset=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "GET /signals?status=all&source_type=trial&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60835 - "GET /signals?status=all&source_type=trial&source_type=literature&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60837 - "GET /signals?status=all&min_score=60&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60839 - "GET /signals?status=all&since=2026-01-01&limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60841 - "GET /signals?status=all&since=1990-01-01&limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60843 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60845 - "GET /signals?status=suppressed_known&limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60847 - "GET /signals?status=suppressed_diversity&limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60849 - "GET /signals?status=suppressed_enrichment&limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60851 - "GET /signals?status=suppressed_score&limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60853 - "GET /signals?status=surfaced&limit=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60855 - "GET /signals?status=all&q=diabetes&source_type=literature&since=2026-01-01&min_score=30&limit=10&sort=recent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60897 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60899 - "POST /scan HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:58132 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55115 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60206 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58133 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51974 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60207 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60564 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58232 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58235 - "POST /demo/inject HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54602 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54603 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65380 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52049 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55377 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52048 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51343 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60645 - "GET /signals/facets HTTP/1.1" 200 OK
