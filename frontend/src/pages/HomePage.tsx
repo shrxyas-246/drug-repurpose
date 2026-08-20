@@ -1,27 +1,18 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { Button } from "@/components/ui/Button";
-import { SignalFeed } from "@/components/signals/SignalFeed";
+import { SignalExplorer } from "@/components/signals/SignalExplorer";
+import { RunBanner } from "@/components/signals/RunBanner";
 import { SelectivityPipeline } from "@/components/signals/SelectivityPipeline";
 import { EventStream } from "@/components/signals/EventStream";
 import { EvidenceGraphPlaceholder } from "@/components/evidence/EvidenceGraphPlaceholder";
-import { useSignals } from "@/hooks/useSignals";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { fetchFunnelDetail, fetchSourceStatus } from "@/services/signals";
-import type { SourceStatus } from "@/types/signal";
+import type { Funnel, RunInfo, SourceStatus } from "@/types/signal";
 import type { EvidenceGraph } from "@/types/evidence";
 import "./pages.css";
-
-const STATUS_FILTERS = [
-  { value: "surfaced", label: "Surfaced" },
-  { value: "suppressed_known", label: "Known" },
-  { value: "suppressed_diversity", label: "Low diversity" },
-  { value: "suppressed_enrichment", label: "Not enriched" },
-  { value: "all", label: "All" },
-];
 
 /** A small decorative-but-meaningful network for the hero: it is the shape of
  *  a signal (drug → target → disease with evidence), not random particles. */
@@ -47,11 +38,17 @@ const HERO_GRAPH: EvidenceGraph = {
 };
 
 export function HomePage() {
-  const [status, setStatus] = useState("surfaced");
-  const { signals, funnel, run, loading, error, reload } = useSignals(status);
   const { events, state } = useWebSocket();
   const [sources, setSources] = useState<SourceStatus[]>([]);
   const [explanation, setExplanation] = useState<Record<string, string>>({});
+  // The explorer owns the signal query; it reports the run/funnel back up so
+  // the strip and the selectivity section describe the same query the cards do.
+  const [context, setContext] = useState<{
+    funnel: Funnel | null;
+    run: RunInfo | null;
+  }>({ funnel: null, run: null });
+
+  const { funnel, run } = context;
 
   useEffect(() => {
     void fetchSourceStatus().then(setSources);
@@ -60,14 +57,10 @@ export function HomePage() {
     });
   }, []);
 
-  // A surfaced-signal event means the backend produced something new; refresh
-  // the feed rather than mutating client state, so the list stays backend-truth.
-  const surfacedCount = events.filter(
-    (e) => e.event.type === "SIGNAL_SURFACED",
-  ).length;
-  useEffect(() => {
-    if (surfacedCount > 0) void reload();
-  }, [surfacedCount, reload]);
+  const onContextChange = useCallback(
+    (next: { funnel: Funnel | null; run: RunInfo | null }) => setContext(next),
+    [],
+  );
 
   const eventsProcessed = useMemo(
     () => run?.funnel.evidenceIngested ?? 0,
@@ -163,22 +156,11 @@ export function HomePage() {
                 What the radar is holding right now
               </h2>
             </div>
-            <div className="section-head__filters">
-              {STATUS_FILTERS.map((filter) => (
-                <Button
-                  key={filter.value}
-                  size="sm"
-                  variant="ghost"
-                  active={status === filter.value}
-                  onClick={() => setStatus(filter.value)}
-                >
-                  {filter.label}
-                </Button>
-              ))}
-            </div>
           </div>
 
-          <SignalFeed signals={signals} loading={loading} error={error} />
+          <RunBanner run={run} />
+
+          <SignalExplorer events={events} onContextChange={onContextChange} />
         </PageContainer>
       </section>
 
@@ -238,7 +220,7 @@ export function HomePage() {
               <SelectivityPipeline
                 funnel={funnel}
                 explanation={explanation}
-                loading={loading}
+                loading={funnel === null}
               />
             </div>
             <div>

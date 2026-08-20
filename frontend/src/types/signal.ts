@@ -93,8 +93,58 @@ export interface SignalListResponse {
   run: RunInfo | null;
   funnel: Funnel | null;
   count: number;
+  /** Total matching the SAME filters - what makes paging possible. */
+  total: number;
+  limit: number;
+  offset: number;
+  hasMore: boolean;
   signals: Signal[];
   disclaimer: string;
+}
+
+export type SignalSort = "score" | "score_asc" | "recent" | "oldest" | "first_seen";
+
+/**
+ * Everything that narrows the signal set.
+ *
+ * Deliberately one object: search, filters and time range have to travel
+ * together so the backend can apply them before pagination. Splitting them
+ * across components is how a filter ends up applying to one page only.
+ */
+export interface SignalQuery {
+  status: string;
+  q: string;
+  sourceTypes: string[];
+  minScore: number | null;
+  maxScore: number | null;
+  minEnrichment: number | null;
+  since: string | null;
+  until: string | null;
+  sort: SignalSort;
+}
+
+export const EMPTY_QUERY: SignalQuery = {
+  status: "surfaced",
+  q: "",
+  sourceTypes: [],
+  minScore: null,
+  maxScore: null,
+  minEnrichment: null,
+  since: null,
+  until: null,
+  sort: "score",
+};
+
+/** Filter options derived from the run's own data. */
+export interface SignalFacets {
+  runId: string;
+  statuses: Record<string, number>;
+  sourceTypes: Record<string, number>;
+  scoreMin: number;
+  scoreMax: number;
+  updatedMin: string | null;
+  updatedMax: string | null;
+  total: number;
 }
 
 export type FeedbackAction = "confirm" | "reject" | "uncertain";

@@ -24,7 +24,9 @@ import type {
   Funnel,
   RunInfo,
   Signal,
+  SignalFacets,
   SignalListResponse,
+  SignalQuery,
   SourceStatus,
   SystemHealth,
 } from "@/types/signal";
@@ -131,22 +133,101 @@ export function toEvidence(raw: any): Evidence {
 
 /* ------------------------------------------------------------ queries -- */
 
-export async function fetchSignals(
-  status: string = "surfaced",
+/** Serialise a query + page window into the backend's parameters. */
+export function buildSignalParams(
+  query: SignalQuery,
+  limit: number,
+  offset: number,
+): URLSearchParams {
+  const params = new URLSearchParams();
+  params.set("status", query.status);
+  params.set("limit", String(limit));
+  params.set("offset", String(offset));
+  params.set("sort", query.sort);
+  if (query.q.trim()) params.set("q", query.q.trim());
+  // repeated key: the backend requires a signal to carry every type given
+  query.sourceTypes.forEach((t) => params.append("source_type", t));
+  if (query.minScore !== null) params.set("min_score", String(query.minScore));
+  if (query.maxScore !== null) params.set("max_score", String(query.maxScore));
+  if (query.minEnrichment !== null)
+    params.set("min_enrichment", String(query.minEnrichment));
+  if (query.since) params.set("since", query.since);
+  if (query.until) params.set("until", query.until);
+  return params;
+}
+
+/** Stable cache key: identical queries must produce an identical string. */
+export function signalQueryKey(query: SignalQuery): string {
+  return JSON.stringify({
+    ...query,
+    q: query.q.trim().toLowerCase(),
+    sourceTypes: [...query.sourceTypes].sort(),
+  });
+}
+
+export async function fetchSignalPage(
+  query: SignalQuery,
   limit = 50,
+  offset = 0,
+  signal?: AbortSignal,
 ): Promise<SignalListResponse> {
-  if (DEMO_MODE) return fixtures.demoSignalList(status);
+  if (DEMO_MODE) return fixtures.demoSignalList(query.status);
   const raw = await request<any>(
-    `/signals?status=${encodeURIComponent(status)}&limit=${limit}`,
+    `/signals?${buildSignalParams(query, limit, offset).toString()}`,
+    { signal },
   );
   return {
     run: toRun(raw.run),
     funnel: raw.funnel ? toFunnel(raw.funnel) : null,
     count: num(raw.count),
+    total: num(raw.total, num(raw.count)),
+    limit: num(raw.limit, limit),
+    offset: num(raw.offset, offset),
+    hasMore: Boolean(raw.has_more),
     signals: (raw.signals ?? []).map(toSignal),
     disclaimer: raw.disclaimer ?? "",
   };
 }
+
+export async function fetchFacets(): Promise<SignalFacets | null> {
+  if (DEMO_MODE) return fixtures.demoFacets();
+  try {
+    const raw = await request<any>("/signals/facets");
+    return {
+      runId: raw.run_id ?? "",
+      statuses: raw.statuses ?? {},
+      sourceTypes: raw.source_types ?? {},
+      scoreMin: num(raw.score_min),
+      scoreMax: num(raw.score_max, 100),
+      updatedMin: raw.updated_min ?? null,
+      updatedMax: raw.updated_max ?? null,
+      total: num(raw.total),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Kept for callers that only need a simple list (demo page). */
+export async function fetchSignals(
+  status: string = "surfaced",
+  limit = 50,
+): Promise<SignalListResponse> {
+  if (DEMO_MODE) return fixtures.demoSignalList(status);
+  return fetchSignalPage({ ...EMPTY_QUERY_LOCAL, status }, limit, 0);
+}
+
+const EMPTY_QUERY_LOCAL: SignalQuery = {
+  status: "surfaced",
+  q: "",
+  sourceTypes: [],
+  minScore: null,
+  maxScore: null,
+  minEnrichment: null,
+  since: null,
+  until: null,
+  sort: "score",
+};
 
 export async function fetchSignal(
   id: string,

@@ -45,3 +45,54 @@ show changed files, and surface bad assumptions instead of silently redesigning.
 Anything that touches the network must accept an `as_of` cutoff and must not return
 information published after it. If a data source cannot honour `as_of`, it must
 declare `supports_as_of = False` and be excluded from backtests.
+
+## Runtime state vs. code defects
+The database holds one row per *run*, and the API always serves `latest_run()`.
+A run created with `--as-of <date>` is deliberately time-frozen and excludes
+everything published after that cutoff. A stale historical run therefore looks
+exactly like a broken data pipeline from the UI.
+
+Before hunting a "data stops at <year>" bug, check what is actually stored:
+
+```bash
+python -c "import sqlite3;print(sqlite3.connect('data/state.db').execute('SELECT as_of,created_at FROM runs ORDER BY created_at DESC').fetchall())"
+```
+
+Live data comes from a scan with no cutoff (`POST /scan`, or
+`bio_arb.cli scan` without `--as-of`). The UI must state a run's `as_of` when
+it is historical - see `frontend/src/components/signals/RunBanner.tsx`.
+
+## Query pipeline order
+Search, filters and time range are applied **before** pagination, in SQL, by
+`Store.signals()`. Both the page and its `total` come from one shared WHERE
+builder (`Store._signal_query`) so they can never disagree. Never filter a page
+that has already been sliced: the answer would depend on which page is open.
+
+`/signals` must return `total`, not just `count`. Without a total a client
+cannot know a second page exists, which is what made the app look capped at 50.
+
+Filter options come from `GET /signals/facets`, derived from stored data, so the
+UI cannot offer a filter the backend has no way to honour.
+
+## Frontend conventions
+- `frontend/src/components/signals/SignalExplorer.tsx` owns search, filters,
+  time range and pagination. Keeping that state inside one subtree is why
+  changing a page does not re-render the graph, event stream or source panel.
+- `useSignalExplorer` guards races with a monotonic request id plus an
+  `AbortController`; a slow page-1 response must never overwrite page 2.
+- Loading states are distinct on purpose: `initial`, `filtering`, `paginating`,
+  `realtime`. A realtime refresh keeps stale rows visible and dimmed; only an
+  initial or filtering load shows skeletons.
+- Colours are semantic tokens in `styles/themes.css` only. Two categories
+  sharing a hex is a real bug: `--color-node-gene` and
+  `--color-source-literature` were once identical.
+
+## Commands
+```bash
+pytest -q                                   # backend, 108 tests
+cd frontend && npm run typecheck && npm run build
+python -m bio_arb.cli serve --port 8000     # API + WebSocket
+cd frontend && npm run dev                  # UI on :5173
+```
+On Windows `pkill` does not reach these processes; stop a server by port with
+`Get-NetTCPConnection -LocalPort <port> -State Listen` and `Stop-Process`.

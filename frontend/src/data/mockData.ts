@@ -209,9 +209,36 @@ export function demoSignalList(status: string): SignalListResponse {
     },
     funnel,
     count: filtered.length,
+    total: filtered.length,
+    limit: 50,
+    offset: 0,
+    hasMore: false,
     signals: filtered,
     disclaimer:
       "Scores are triage signals for expert review, not probabilities and not medical advice.",
+  };
+}
+
+export function demoFacets() {
+  const sources: Record<string, number> = {};
+  signals.forEach((s) =>
+    s.sourceTypes.forEach((t) => {
+      sources[t] = (sources[t] ?? 0) + 1;
+    }),
+  );
+  const statuses: Record<string, number> = {};
+  signals.forEach((s) => {
+    statuses[s.status] = (statuses[s.status] ?? 0) + 1;
+  });
+  return {
+    runId: "demo-run",
+    statuses,
+    sourceTypes: sources,
+    scoreMin: Math.min(...signals.map((s) => s.score)),
+    scoreMax: Math.max(...signals.map((s) => s.score)),
+    updatedMin: "2003-01-09T00:00:00Z",
+    updatedMax: "2003-12-01T00:00:00Z",
+    total: signals.length,
   };
 }
 

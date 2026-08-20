@@ -1,0 +1,18 @@
+triggering scan (this performs real ingestion) ...
+scan HTTP 200
+
+675 events observed over the WebSocket:
+  SIGNAL_SUPPRESSED        670
+  EVIDENCE_INGESTED        1
+  ENTITY_NORMALIZED        1
+  CANDIDATE_CREATED        1
+  SIGNAL_SURFACED          1 <- drives refetch
+  RUN_COMPLETED            1 <- drives refetch
+
+refetch triggers seen: ['RUN_COMPLETED', 'SIGNAL_SURFACED']
+lifecycle stages seen: ['EVIDENCE_INGESTED', 'ENTITY_NORMALIZED', 'CANDIDATE_CREATED', 'SIGNAL_SURFACED']
+
+injection HTTP 200
+  source type: demo | counts toward gate: False
+  entities recognised: {"drugs": ["baricitinib"], "diseases": [], "genes": ["JAK1"], "proteins": [], "pathways": []}
+  changed signals: 0
