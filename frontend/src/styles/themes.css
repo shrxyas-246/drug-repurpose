@@ -1,0 +1,96 @@
+/*
+ * Themes.
+ *
+ * Every semantic token is defined in BOTH themes. A component that needs a
+ * `[data-theme="light"]` override is a bug in this file, not in the component.
+ *
+ * Entity/source category colours live here too, so the evidence graph and the
+ * source badges stay consistent and theme-aware rather than hardcoding hues.
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #0e0f43;
+  --color-background-deep: #090a2e;
+  --color-surface: #181a5c;
+  --color-surface-elevated: #232f72;
+  --color-surface-hover: #2a3480;
+
+  --color-text-primary: #e9ecf7;
+  --color-text-secondary: #aab0d0;
+  --color-text-muted: #7f86b3;
+  --color-text-inverse: #0e0f43;
+
+  --color-border: rgba(233, 236, 247, 0.14);
+  --color-border-strong: rgba(233, 236, 247, 0.28);
+
+  --color-interactive: #36ada3;
+  --color-interactive-hover: #49c1b7;
+  --color-interactive-quiet: rgba(54, 173, 163, 0.14);
+
+  --color-success: #36ada3;
+  --color-warning: #d6a84f;
+  --color-danger: #cf6679;
+  --color-neutral: #7f86b3;
+
+  --color-grid: rgba(233, 236, 247, 0.07);
+  --color-scrim: rgba(9, 10, 46, 0.72);
+
+  /* evidence / entity categories */
+  --color-node-drug: #36ada3;
+  --color-node-disease: #d6a84f;
+  --color-node-gene: #8ea2e8;
+  --color-node-pathway: #b58ee8;
+  --color-node-evidence: #7f86b3;
+
+  /* source types */
+  --color-source-literature: #8ea2e8;
+  --color-source-preprint: #b58ee8;
+  --color-source-trial: #36ada3;
+  --color-source-patent: #d6a84f;
+  --color-source-demo: #cf6679;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #f5f6fb;
+  --color-background-deep: #eceef7;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #eef0f7;
+  --color-surface-hover: #e4e8f5;
+
+  --color-text-primary: #121358;
+  --color-text-secondary: #4d5575;
+  --color-text-muted: #737a96;
+  --color-text-inverse: #ffffff;
+
+  --color-border: rgba(18, 19, 88, 0.12);
+  --color-border-strong: rgba(18, 19, 88, 0.24);
+
+  --color-interactive: #1c7a73;
+  --color-interactive-hover: #14615b;
+  --color-interactive-quiet: rgba(28, 122, 115, 0.1);
+
+  --color-success: #1c7a73;
+  --color-warning: #9a6f1c;
+  --color-danger: #b03b4d;
+  --color-neutral: #737a96;
+
+  --color-grid: rgba(18, 19, 88, 0.06);
+  --color-scrim: rgba(245, 246, 251, 0.8);
+
+  --color-node-drug: #1c7a73;
+  --color-node-disease: #9a6f1c;
+  --color-node-gene: #3a53a8;
+  --color-node-pathway: #6a3fa0;
+  --color-node-evidence: #737a96;
+
+  --color-source-literature: #3a53a8;
+  --color-source-preprint: #6a3fa0;
+  --color-source-trial: #1c7a73;
+  --color-source-patent: #9a6f1c;
+  --color-source-demo: #b03b4d;
+}

@@ -1,0 +1,49 @@
+
+[sildenafil_pah] sildenafil -> pulmonary arterial hypertension  (recognised 2005-06-06)
+  1998-12-31  corpus=1493 pairs=5873 surfaced=  1 target=not_generated
+  1999-12-31  corpus=1589 pairs=6654 surfaced=  2 target=not_generated
+  2000-12-31  corpus=1738 pairs=6931 surfaced=  2 target=suppressed_enrichment
+  2001-12-31  corpus=1847 pairs=7180 surfaced=  1 target=suppressed_enrichment
+  2002-12-31  corpus=1950 pairs=7709 surfaced=  5 target=suppressed_score
+  2003-12-31  corpus=2012 pairs=7719 surfaced=  6 target=suppressed_score
+  2004-12-31  corpus=2119 pairs=8034 surfaced=  6 target=suppressed_score
+  2005-06-01  corpus=2133 pairs=8309 surfaced=  7 target=suppressed_known
+
+========================================================================
+BACKTEST SUMMARY
+========================================================================
+cases run                        : 1
+frozen cutoff runs               : 8
+candidate pairs evaluated (total): 58409
+signals surfaced (total)         : 30
+non-target surfaced (total)      : 30
+cases recovered                  : 0 / 1
+cases missed                     : 1
+median lead time (days)          : None
+
+target rank among pairs clearing every hard gate
+  (threshold-free: measures the detector, not the cut-off)
+    sildenafil_pah: best rank 32 of 96 eligible, at cutoff 2002-12-31
+
+threshold sensitivity (recovery vs non-target volume)
+   thresh   recovered   non-target signals
+       10         1/1                  695
+       20         1/1                  675
+       30         1/1                  544
+       35         1/1                  430
+       40         1/1                  308
+       45         0/1                  164
+       50         0/1                   76
+       55         0/1                   30
+       60         0/1                   12
+       70         0/1                    2
+       80         0/1                    0
+
+  NOTE: picking a threshold from this table is fitting to a handful of
+  cases. It is a design decision, not a validated operating point.
+
+--- sildenafil -> pulmonary arterial hypertension
+    MISSED (recognised 2005-06-06)
+    final cutoff 2005-06-01: target suppressed_known :: curated: RXCUI:136411 -> MONDO:0015924 known since 2005
+
+full report written to C:\Users\shrey\OneDrive\Desktop\aggregator\reports\backtest_sildenafil.json

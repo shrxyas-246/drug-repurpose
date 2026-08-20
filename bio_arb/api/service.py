@@ -18,10 +18,11 @@ from ..ingest.sweep import default_adapters, sweep
 from ..models import Evidence, SourceType
 from ..noise.enrichment import EuropePmcBackground
 from ..noise.known import (
-    CuratedIndications,
     FdaLabelIndications,
     KnownFilter,
+    ReferenceIndications,
     TrialDerivedKnown,
+    UndatedPolicy,
 )
 from ..normalize.lexicon import Lexicon
 from ..normalize.normalizer import Normalizer
@@ -92,7 +93,9 @@ class ServiceState:
 
         known = KnownFilter(
             providers=[
-                CuratedIndications(lexicon=lexicon),
+                ReferenceIndications(
+                    lexicon=lexicon, undated_policy=UndatedPolicy.SUPPRESS_ALL
+                ),
                 TrialDerivedKnown(evidence),
                 FdaLabelIndications(self.client, lexicon),
             ]
@@ -166,7 +169,12 @@ class ServiceState:
         self.corpus.sort(key=lambda e: e.published_at)
 
         known = KnownFilter(
-            providers=[CuratedIndications(lexicon=lexicon), TrialDerivedKnown(self.corpus)]
+            providers=[
+                ReferenceIndications(
+                    lexicon=lexicon, undated_policy=UndatedPolicy.SUPPRESS_ALL
+                ),
+                TrialDerivedKnown(self.corpus),
+            ]
         )
         pipeline = Pipeline(normalizer, known, settings=SETTINGS, bus=BUS)
         result = pipeline.run(

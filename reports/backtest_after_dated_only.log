@@ -1,0 +1,63 @@
+
+[sildenafil_pah] sildenafil -> pulmonary arterial hypertension  (recognised 2005-06-06)
+  1998-12-31  corpus=1493 pairs=6074 surfaced=  1 target=not_generated
+  1999-12-31  corpus=1589 pairs=6815 surfaced=  2 target=not_generated
+  2000-12-31  corpus=1738 pairs=7653 surfaced=  4 target=suppressed_enrichment
+  2001-12-31  corpus=1847 pairs=7744 surfaced=  3 target=suppressed_enrichment
+  2002-12-31  corpus=1950 pairs=7943 surfaced=  5 target=suppressed_score
+  2003-12-31  corpus=2012 pairs=7699 surfaced=  6 target=suppressed_score
+  2004-12-31  corpus=2119 pairs=8534 surfaced= 10 target=suppressed_score
+  2005-06-01  corpus=2133 pairs=8553 surfaced= 13 target=suppressed_known
+
+========================================================================
+BACKTEST SUMMARY
+========================================================================
+cases run                        : 1
+frozen cutoff runs               : 8
+candidate pairs evaluated (total): 61015
+signals surfaced (total)         : 44
+non-target surfaced (total)      : 44
+cases recovered                  : 0 / 1
+cases missed                     : 1
+median lead time (days)          : None
+
+target rank among pairs clearing every hard gate
+  (threshold-free: measures the detector, not the cut-off)
+    sildenafil_pah: best rank 31 of 115 eligible, at cutoff 2003-12-31
+
+known-relationship reference
+    45129 relationships, 2975 drugs x 2571 diseases, backend sqlite
+      curated            100 rows, 100 dated
+      open_targets     45029 rows, 0 dated
+    undated policy: dated_only
+
+suppression accounting (all cutoffs)
+    candidates_evaluated               61015
+    known_relationships_suppressed     2515
+    diversity_gate_failures            10675
+    enrichment_failures                1433
+    threshold_failures                 692
+    surfaced_signals                   44
+
+threshold sensitivity (recovery vs non-target volume)
+   thresh   recovered   non-target signals
+       10         1/1                  733
+       20         1/1                  711
+       30         1/1                  570
+       35         1/1                  458
+       40         1/1                  323
+       45         1/1                  174
+       50         0/1                   96
+       55         0/1                   44
+       60         0/1                   19
+       70         0/1                    4
+       80         0/1                    0
+
+  NOTE: picking a threshold from this table is fitting to a handful of
+  cases. It is a design decision, not a validated operating point.
+
+--- sildenafil -> pulmonary arterial hypertension
+    MISSED (recognised 2005-06-06)
+    final cutoff 2005-06-01: target suppressed_known :: reference: curated curated_approval, known since 2005
+
+full report written to C:\Users\shrey\OneDrive\Desktop\aggregator\reports\backtest_after_dated_only.json

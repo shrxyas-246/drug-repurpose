@@ -1,0 +1,285 @@
+/* ---------------------------------------------------------- timeline --- */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__row {
+  display: grid;
+  grid-template-columns: 108px 20px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+  cursor: default;
+  transition: background var(--transition-fast);
+}
+
+.timeline__row:hover,
+.timeline__row--active {
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+.timeline__date {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-top: 2px;
+}
+
+.timeline__rail {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.timeline__rail::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: -18px;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.timeline__row:last-child .timeline__rail::before {
+  display: none;
+}
+
+.timeline__dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  border: 1.5px solid var(--color-node-evidence);
+}
+
+.timeline__dot--literature { border-color: var(--color-source-literature); }
+.timeline__dot--preprint { border-color: var(--color-source-preprint); }
+.timeline__dot--trial { border-color: var(--color-source-trial); }
+.timeline__dot--patent { border-color: var(--color-source-patent); }
+.timeline__dot--demo { border-color: var(--color-source-demo); }
+
+.timeline__content {
+  min-width: 0;
+}
+
+.timeline__title {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
+.timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.timeline__threshold {
+  display: grid;
+  grid-template-columns: 108px 20px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-5) 0 0;
+  align-items: center;
+}
+
+.timeline__threshold-mark {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-interactive);
+}
+
+@media (max-width: 720px) {
+  .timeline__row,
+  .timeline__threshold {
+    grid-template-columns: 84px 16px 1fr;
+    gap: var(--space-3);
+  }
+}
+
+/* ------------------------------------------------------------- graph --- */
+
+.evidence-visualization {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  aspect-ratio: 16 / 8;
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--color-surface) 70%, transparent),
+      transparent 70%
+    ),
+    var(--color-background-deep);
+  overflow: hidden;
+}
+
+.evidence-visualization__header {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.evidence-graph__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.evidence-graph__edge {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  fill: none;
+  transition: stroke var(--transition-fast), stroke-width var(--transition-fast);
+}
+
+.evidence-graph__edge--active {
+  stroke: var(--color-interactive);
+  stroke-width: 1.6;
+}
+
+/* Edges draw themselves in once, representing the relationship appearing. */
+.evidence-graph__edge--draw {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: edge-draw 900ms ease-out forwards;
+}
+
+@keyframes edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.evidence-graph__node {
+  cursor: pointer;
+}
+
+.evidence-graph__node-shape {
+  transition: r var(--transition-fast), opacity var(--transition-fast);
+}
+
+.evidence-graph__node-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.evidence-graph__node--active .evidence-graph__node-label {
+  fill: var(--color-text-primary);
+}
+
+.evidence-graph__legend {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  z-index: 2;
+}
+
+.evidence-graph__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.evidence-graph__legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+}
+
+.evidence-graph__placeholder-note {
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+  text-align: right;
+  max-width: 240px;
+}
+
+/* --------------------------------------------------------- inspector --- */
+
+.evidence-inspector {
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-interactive);
+  background: var(--color-surface);
+  padding: var(--space-5);
+}
+
+.evidence-inspector__field {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.evidence-inspector__field:last-child {
+  border-bottom: 0;
+}
+
+.evidence-inspector__value {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  margin-top: var(--space-1);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.evidence-inspector__value--muted {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ----------------------------------------------------- evidence list --- */
+
+.evidence-list__item {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.evidence-list__item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.evidence-list__title {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
+.evidence-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}

@@ -19,7 +19,13 @@ from .ingest.pair_focus import PairFocusedSweep
 from .ingest.sweep import default_adapters, sweep
 from .models import SourceType
 from .noise.enrichment import EuropePmcBackground
-from .noise.known import CuratedIndications, FdaLabelIndications, KnownFilter, TrialDerivedKnown
+from .noise.known import (
+    FdaLabelIndications,
+    KnownFilter,
+    ReferenceIndications,
+    TrialDerivedKnown,
+    UndatedPolicy,
+)
 from .normalize.lexicon import Lexicon
 from .normalize.normalizer import Normalizer
 from .pipeline import Pipeline
@@ -50,7 +56,17 @@ def cmd_scan(args: argparse.Namespace) -> None:
     normalizer = Normalizer(lexicon, use_curated_annotations=as_of is None)
     normalizer.annotate_all(evidence)
 
-    providers = [CuratedIndications(lexicon=lexicon), TrialDerivedKnown(evidence)]
+    # Live runs ask "is this known now", so an undated reference assertion is
+    # exactly on point. A frozen run must not inherit that, hence dated_only.
+    providers = [
+        ReferenceIndications(
+            lexicon=lexicon,
+            undated_policy=(
+                UndatedPolicy.SUPPRESS_ALL if as_of is None else UndatedPolicy.DATED_ONLY
+            ),
+        ),
+        TrialDerivedKnown(evidence),
+    ]
     if as_of is None:
         providers.append(FdaLabelIndications(client, lexicon))
     known = KnownFilter(providers=providers)
@@ -101,6 +117,7 @@ def cmd_backtest(args: argparse.Namespace) -> None:
             global_background=not args.local_background,
             focused_pass=not args.no_focus,
             max_focus_pairs=args.focus_pairs,
+            undated_policy=args.undated_policy,
         ),
     )
     payload = tester.run_all(keys=args.case or None)
@@ -146,6 +163,9 @@ def main() -> None:
     b.add_argument("--no-controls", action="store_true")
     b.add_argument("--local-background", action="store_true")
     b.add_argument("--no-focus", action="store_true")
+    b.add_argument("--undated-policy", default="dated_only",
+                   choices=[p.value for p in UndatedPolicy],
+                   help="how the reference treats assertions with no date")
     b.add_argument("--focus-pairs", type=int, default=30)
     b.set_defaults(func=cmd_backtest)
 

@@ -129,6 +129,10 @@ def get_funnel() -> dict[str, Any]:
         "as_of": run["as_of"],
         "funnel": run["funnel"],
         "notes": run["notes"],
+        # Per-stage suppression accounting, including which reference source
+        # suppressed how many pairs. Selectivity is a first-class output, not a
+        # log line.
+        "suppression_metrics": run.get("metrics", {}),
         "explanation": {
             "pairs_evaluated": "every drug-disease pair that co-occurred at least once",
             "after_known_filter": "pairs that are not already an established indication",
@@ -137,6 +141,18 @@ def get_funnel() -> dict[str, Any]:
             "surfaced": f"pairs scoring >= {SETTINGS.surface_threshold}",
         },
     }
+
+
+@app.get("/reference")
+def reference_status() -> dict[str, Any]:
+    """What the known-relationship filter is actually consulting."""
+    from ..storage.reference_db import IndicationReferenceStore
+
+    store = IndicationReferenceStore()
+    try:
+        return {"stats": store.stats(), "imports": store.imports()}
+    finally:
+        store.close()
 
 
 # --------------------------------------------------------------- write side --

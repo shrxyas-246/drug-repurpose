@@ -1,0 +1,280 @@
+/* ------------------------------------------------------- signal feed --- */
+
+.signal-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.signal-card {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: var(--space-5);
+  align-items: start;
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-border);
+  position: relative;
+  transition: background var(--transition-fast);
+}
+
+.signal-card:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* The accent rule appears on hover: it marks focus, it is not decoration. */
+.signal-card::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-4) * -1);
+  top: -1px;
+  width: 2px;
+  height: 0;
+  background: var(--color-interactive);
+  transition: height var(--transition-normal);
+}
+
+.signal-card:hover::before,
+.signal-card:focus-within::before {
+  height: calc(100% + 1px);
+}
+
+.signal-card:hover {
+  background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+}
+
+.signal-card--new {
+  animation: signal-arrive var(--transition-slow) ease-out;
+}
+
+@keyframes signal-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.signal-card__index {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding-top: var(--space-2);
+}
+
+.signal-card__body {
+  min-width: 0;
+}
+
+.signal-card__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.signal-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.signal-card__title-arrow {
+  color: var(--color-interactive);
+  font-style: italic;
+  padding: 0 var(--space-2);
+}
+
+.signal-card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.signal-card__stat {
+  min-width: 96px;
+}
+
+.signal-card__stat-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+
+.signal-card__stat-value--accent {
+  color: var(--color-interactive);
+}
+
+.signal-card__summary {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  margin-top: var(--space-4);
+}
+
+.signal-card__action {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-2);
+}
+
+@media (max-width: 780px) {
+  .signal-card {
+    grid-template-columns: 40px 1fr;
+  }
+  .signal-card__action {
+    grid-column: 2;
+  }
+}
+
+/* ------------------------------------------------------ source chips --- */
+
+.source-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.source-chip--literature {
+  border-color: var(--color-source-literature);
+  color: var(--color-source-literature);
+}
+.source-chip--preprint {
+  border-color: var(--color-source-preprint);
+  color: var(--color-source-preprint);
+}
+.source-chip--trial {
+  border-color: var(--color-source-trial);
+  color: var(--color-source-trial);
+}
+.source-chip--patent {
+  border-color: var(--color-source-patent);
+  color: var(--color-source-patent);
+}
+.source-chip--demo {
+  border-color: var(--color-source-demo);
+  color: var(--color-source-demo);
+}
+
+/* ------------------------------------------------------ signal score --- */
+
+.signal-score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.signal-score__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-primary);
+  transition: color var(--transition-normal);
+}
+
+.signal-score__value--lg {
+  font-size: clamp(3.5rem, 9vw, 6rem);
+}
+
+.signal-score__value--md {
+  font-size: var(--text-2xl);
+}
+
+.signal-score__value--sm {
+  font-size: var(--text-lg);
+}
+
+.signal-score__delta {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.signal-score__delta--up {
+  color: var(--color-success);
+  background: var(--color-interactive-quiet);
+}
+
+.signal-score__delta--down {
+  color: var(--color-danger);
+}
+
+/* Score changes flash once when the backend reports a new value. */
+.signal-score__value--changed {
+  animation: score-flash 900ms ease-out;
+}
+
+@keyframes score-flash {
+  0% {
+    color: var(--color-interactive);
+  }
+  100% {
+    color: var(--color-text-primary);
+  }
+}
+
+/* ---------------------------------------------------- signal metrics --- */
+
+.signal-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-5) var(--space-7);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.metric__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.metric__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+
+.metric__note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------ status pills --- */
+
+.signal-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.signal-status--surfaced {
+  color: var(--color-success);
+}
+
+.signal-status--suppressed {
+  color: var(--color-warning);
+}

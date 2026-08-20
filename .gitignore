@@ -1,0 +1,18 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# node
+node_modules/
+dist/
+.env
+.env.local
+
+# generated data: caches and the runtime database are not source
+data/cache/
+data/state.db
+
+# build artefacts
+frontend/dist/

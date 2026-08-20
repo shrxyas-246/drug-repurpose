@@ -5,8 +5,9 @@ Sources (all public / redistribution-friendly):
                Ingredients (tty=IN) are the canonical drug concepts; brand names
                (tty=BN) become synonyms of their ingredient, resolved through
                RxNav so that "Viagra" and "sildenafil" collapse to one id.
-  * diseases - MONDO disease ontology (CC-BY 4.0): labels, exact synonyms and
-               immediate is_a parents (used for evidence roll-up).
+  * diseases - MONDO disease ontology (CC-BY 4.0): labels, exact synonyms,
+               immediate is_a parents (used for evidence roll-up) and xrefs
+               (used to map external indication references onto MONDO).
   * genes    - HGNC complete set (free), approved symbols + aliases + previous
                symbols.
 
@@ -155,7 +156,10 @@ def build_diseases() -> dict:
         if line == "[Term]":
             if cur and not obsolete and cur.get("name"):
                 entries.append(cur)
-            cur, obsolete = {"kind": "disease", "synonyms": [], "parents": []}, False
+            cur, obsolete = (
+                {"kind": "disease", "synonyms": [], "parents": [], "xrefs": []},
+                False,
+            )
             continue
         if cur is None:
             continue
@@ -173,6 +177,13 @@ def build_diseases() -> dict:
             # hypertension" where trials say "pulmonary arterial hypertension",
             # and without roll-up neither level accumulates enough to pass a gate.
             cur.setdefault("parents", []).append(_ID.match(line[6:]).group(0))
+        elif line.startswith("xref: "):
+            # Cross-references to EFO, MeSH, UMLS, DOID, OMIM and friends.
+            # These are how an external indication reference reaches a
+            # canonical MONDO id without name matching.
+            ref = line[6:].split("{")[0].split("!")[0].strip()
+            if ref:
+                cur.setdefault("xrefs", []).append(ref)
         elif line.startswith("synonym: "):
             m = _SYN.match(line)
             if m and m.group(2) == "EXACT":

@@ -1,0 +1,52 @@
+loading project lexicon ...
+  {'drugs_skipped_generic': 71, 'drugs': 12258, 'diseases_skipped_generic': 7664, 'diseases_skipped_shallow': 975, 'diseases': 23463, 'genes_skipped_generic': 53, 'genes': 44987, 'index_keys': 187717}
+reference store: sqlite at C:\Users\shrey\OneDrive\Desktop\aggregator\data\state.db
+
+importing curated overlay ...
+  curated: 100 rows (2 unmapped)
+
+Open Targets release: OpenTargets_26.06
+  fetching datasets ...
+    using cached ot_clinical_indication.parquet (5.0 MB)
+    downloading ot_drug_molecule.parquet ...
+    saved ot_drug_molecule.parquet (14.6 MB)
+
+building MONDO xref index ...
+  175611 identifiers indexed
+
+reading molecules ...
+  22407 molecules
+reading indications ...
+  86468 indication assertions
+
+normalising drugs ...
+  3938 / 11364 distinct drugs mapped to RxNorm
+normalising diseases and assembling records ...
+
+  imported 45029 rows, 38756 unmapped
+    mapped                                     47712
+    drug not in RxNorm lexicon                 24427
+    disease id has no MONDO equivalent         11123
+    neither drug nor disease mapped            3206
+
+  normalisation coverage : 55.2% of assertions
+  reachable by pipeline  : 45138 rows whose disease survives the lexicon's own filters
+
+store stats:
+{
+  "backend": "sqlite",
+  "location": "C:\\Users\\shrey\\OneDrive\\Desktop\\aggregator\\data\\state.db",
+  "total_rows": 45129,
+  "distinct_drugs": 2975,
+  "distinct_diseases": 2571,
+  "per_source": {
+    "curated": {
+      "rows": 100,
+      "dated": 100
+    },
+    "open_targets": {
+      "rows": 45029,
+      "dated": 0
+    }
+  }
+}

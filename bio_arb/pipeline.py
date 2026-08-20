@@ -61,6 +61,7 @@ class RunResult:
     as_of: datetime
     settings_snapshot: dict = field(default_factory=dict)
     known_provider_counts: dict[str, int] = field(default_factory=dict)
+    suppression_metrics: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
 
     def by_pair(self, drug_id: str, disease_id: str) -> Signal | None:
@@ -82,6 +83,8 @@ class RunResult:
             f"Run as of {self.as_of.date()}",
             self.funnel.render(),
             f"  known-filter providers     : {self.known_provider_counts or 'none fired'}",
+            f"  known-filter sources       : "
+            f"{self.suppression_metrics.get('known_filter', {}).get('by_reference_source', {}) or '-'}",
         ]
         if self.notes:
             lines.append("  notes: " + "; ".join(self.notes))
@@ -339,8 +342,22 @@ class Pipeline:
             as_of=as_of,
             settings_snapshot=settings.to_json(),
             known_provider_counts=dict(self.known_filter.counts),
+            suppression_metrics=self._suppression_metrics(funnel),
             notes=notes,
         )
+
+    def _suppression_metrics(self, funnel: Funnel) -> dict:
+        """One place that answers: how many, and why were the rest dropped."""
+        known = self.known_filter.metrics()
+        return {
+            "candidates_evaluated": funnel.pairs_evaluated,
+            "known_relationships_suppressed": funnel.suppressed_known,
+            "enrichment_failures": funnel.suppressed_enrichment,
+            "diversity_gate_failures": funnel.suppressed_diversity,
+            "threshold_failures": funnel.suppressed_score,
+            "surfaced_signals": funnel.surfaced,
+            "known_filter": known,
+        }
 
     # ------------------------------------------------------------- helpers --
 

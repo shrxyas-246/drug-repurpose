@@ -30,7 +30,13 @@ from ..ingest.pair_focus import PairFocusedSweep
 from ..ingest.sweep import default_adapters, sweep
 from ..models import EntityKind, SignalStatus, SourceType
 from ..noise.enrichment import EuropePmcBackground, LocalCorpusBackground
-from ..noise.known import CuratedIndications, KnownFilter, TrialDerivedKnown
+from ..noise.known import (
+    KnownFilter,
+    ReferenceIndications,
+    TrialDerivedKnown,
+    UndatedPolicy,
+)
+from ..storage.reference_db import IndicationReferenceStore
 from ..normalize.lexicon import Lexicon
 from ..normalize.normalizer import Normalizer
 from ..pipeline import Pipeline
@@ -58,6 +64,10 @@ class BacktestConfig:
     focused_pass: bool = True          # refetch real evidence per candidate pair
     max_focus_pairs: int = 30
     per_pair_limit: int = 60
+    # How the reference layer treats assertions with no indication-level
+    # date. dated_only is the sole leak-free choice and therefore the
+    # default; see bio_arb/noise/known.py.
+    undated_policy: str = "dated_only"
     settings: Settings = field(default_factory=lambda: SETTINGS)
 
 
@@ -74,6 +84,12 @@ class Backtester:
         # curated annotations are OFF: MeSH terms are assigned and revised after
         # publication, which would leak later knowledge past the cutoff
         self.normalizer = Normalizer(lexicon, use_curated_annotations=False)
+        # The reference index is loaded once and shared by every cutoff, so all
+        # cutoffs are judged against one immutable snapshot of the reference.
+        store = IndicationReferenceStore()
+        self.reference_index = store.load_all()
+        self.reference_stats = store.stats()
+        store.close()
 
     # ------------------------------------------------------------------ run --
 
@@ -140,7 +156,11 @@ class Backtester:
 
         known = KnownFilter(
             providers=[
-                CuratedIndications(lexicon=self.lexicon),
+                ReferenceIndications(
+                    index=self.reference_index,
+                    lexicon=self.lexicon,
+                    undated_policy=UndatedPolicy(self.config.undated_policy),
+                ),
                 TrialDerivedKnown(evidence),
             ]
         )
@@ -207,6 +227,7 @@ class Backtester:
                 for s in others[:5]
             ],
             "known_provider_counts": result.known_provider_counts,
+            "suppression_metrics": result.suppression_metrics,
             "gate_passing": sorted(gate_passing, key=lambda r: -r["score"]),
             "target_rank_of_eligible": _rank_of_target(gate_passing),
             "eligible_pairs": len(gate_passing),
@@ -260,6 +281,10 @@ class Backtester:
 
         payload = {
             "generated_at": datetime.now().astimezone().isoformat(),
+            "reference": {
+                **self.reference_stats,
+                "undated_policy": self.config.undated_policy,
+            },
             "target_rank_among_eligible": best_ranks,
             "threshold_sensitivity": self.threshold_sensitivity(outcomes),
             "settings": self.config.settings.to_json(),
@@ -352,6 +377,36 @@ def render_summary(payload: dict) -> str:
                 f"    {key}: best rank {row['best_rank']} of "
                 f"{row['of_eligible_pairs']} eligible, at cutoff {row['at_cutoff']}"
             )
+        lines.append("")
+
+    ref = payload.get("reference", {})
+    if ref:
+        lines.append("known-relationship reference")
+        lines.append(
+            f"    {ref.get('total_rows', 0)} relationships, "
+            f"{ref.get('distinct_drugs', 0)} drugs x {ref.get('distinct_diseases', 0)} diseases, "
+            f"backend {ref.get('backend')}"
+        )
+        for source, row in (ref.get("per_source") or {}).items():
+            lines.append(f"      {source:14s} {row['rows']:>7} rows, {row['dated']} dated")
+        lines.append(f"    undated policy: {ref.get('undated_policy')}")
+        lines.append("")
+
+    totals = {}
+    for case in payload["cases"]:
+        for row in case["per_cutoff"]:
+            for key, value in (row.get("suppression_metrics") or {}).items():
+                if isinstance(value, int):
+                    totals[key] = totals.get(key, 0) + value
+    if totals:
+        lines.append("suppression accounting (all cutoffs)")
+        for key in (
+            "candidates_evaluated", "known_relationships_suppressed",
+            "diversity_gate_failures", "enrichment_failures",
+            "threshold_failures", "surfaced_signals",
+        ):
+            if key in totals:
+                lines.append(f"    {key:34s} {totals[key]}")
         lines.append("")
 
     lines.append("threshold sensitivity (recovery vs non-target volume)")

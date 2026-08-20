@@ -1,0 +1,3345 @@
+{
+  "generated_at": "2026-08-20T19:35:12.969956+05:30",
+  "reference": {
+    "backend": "sqlite",
+    "location": "C:\\Users\\shrey\\OneDrive\\Desktop\\aggregator\\data\\state.db",
+    "total_rows": 45129,
+    "distinct_drugs": 2975,
+    "distinct_diseases": 2571,
+    "per_source": {
+      "curated": {
+        "rows": 100,
+        "dated": 100
+      },
+      "open_targets": {
+        "rows": 45029,
+        "dated": 0
+      }
+    },
+    "undated_policy": "approved_only"
+  },
+  "target_rank_among_eligible": {},
+  "threshold_sensitivity": [
+    {
+      "threshold": 10,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 508
+    },
+    {
+      "threshold": 20,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 489
+    },
+    {
+      "threshold": 30,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 380
+    },
+    {
+      "threshold": 35,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 302
+    },
+    {
+      "threshold": 40,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 209
+    },
+    {
+      "threshold": 45,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 115
+    },
+    {
+      "threshold": 50,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 58
+    },
+    {
+      "threshold": 55,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 19
+    },
+    {
+      "threshold": 60,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 10
+    },
+    {
+      "threshold": 70,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 2
+    },
+    {
+      "threshold": 80,
+      "cases_recovered": 0,
+      "cases_total": 1,
+      "non_target_signals": 0
+    }
+  ],
+  "settings": {
+    "min_enrichment_ratio": 2.0,
+    "max_enrichment_p": 0.05,
+    "use_fdr": true,
+    "max_enrichment_q": 0.1,
+    "min_cooccurrence": 2,
+    "min_source_types": 2,
+    "known_filter_enabled": true,
+    "max_enrichment_tests": 1500,
+    "weights": {
+      "novelty": 0.22,
+      "biological_relevance": 0.2,
+      "evidence_diversity": 0.2,
+      "recency_velocity": 0.2,
+      "clinical_momentum": 0.18,
+      "contradiction": 0.25
+    },
+    "surface_threshold": 55.0,
+    "decay_half_life_days": 365.0,
+    "velocity_window_days": 365,
+    "http_timeout": 30.0,
+    "http_cache_enabled": true,
+    "max_records_per_source": 400,
+    "user_agent": "biotech-arbitrage-engine/0.1 (research prototype; contact: repo owner)",
+    "db_path": "C:\\Users\\shrey\\OneDrive\\Desktop\\aggregator\\data\\state.db"
+  },
+  "denominator": {
+    "cases": 1,
+    "cutoff_runs": 8,
+    "candidate_pairs_evaluated_total": 61903,
+    "signals_surfaced_total": 19,
+    "non_target_surfaced_total": 19
+  },
+  "recovery": {
+    "recovered": 0,
+    "missed": 1,
+    "median_days_before_recognition": null
+  },
+  "cases": [
+    {
+      "case": "sildenafil_pah",
+      "label": "sildenafil -> pulmonary arterial hypertension",
+      "recognition_date": "2005-06-06",
+      "recognition_basis": "FDA approval of Revatio for PAH, June 2005",
+      "recovered": false,
+      "first_surfaced_at": null,
+      "first_surfaced_rank": null,
+      "days_before_recognition": null,
+      "resolution_error": "",
+      "per_cutoff": [
+        {
+          "cutoff": "1998-12-31",
+          "evidence": 1493,
+          "ingest": {
+            "europepmc:literature": 1047,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 446,
+            "clinicaltrials": 0
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 1706,
+            "evidence_with_entities": 1682,
+            "pairs_evaluated": 5897,
+            "after_known_filter": 5152,
+            "after_diversity_gate": 66,
+            "after_enrichment": 25,
+            "after_score_threshold": 0,
+            "surfaced": 0,
+            "suppressed_known": 745,
+            "suppressed_enrichment": 41,
+            "suppressed_diversity": 1004,
+            "suppressed_score": 25
+          },
+          "target_status": "not_generated",
+          "target_score": null,
+          "target_rank": null,
+          "target_suppression_reason": "",
+          "target_enrichment": null,
+          "target_evidence_count": 0,
+          "false_positives": 0,
+          "top_other_signals": [],
+          "known_provider_counts": {
+            "reference": 745
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 5897,
+            "known_relationships_suppressed": 745,
+            "enrichment_failures": 41,
+            "diversity_gate_failures": 1004,
+            "threshold_failures": 25,
+            "surfaced_signals": 0,
+            "known_filter": {
+              "candidates_checked": 10396,
+              "suppressed_total": 745,
+              "by_provider": {
+                "reference": 745
+              },
+              "by_reference_source": {
+                "reference:open_targets": 678,
+                "reference:curated": 67
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "lansoprazole -> gastritis",
+              "score": 54.74,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> atherosclerosis",
+              "score": 53.58,
+              "is_target": false
+            },
+            {
+              "pair": "Streptococcus pneumoniae -> otitis media",
+              "score": 53.11,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 52.96,
+              "is_target": false
+            },
+            {
+              "pair": "Streptococcus pneumoniae -> sinusitis",
+              "score": 45.53,
+              "is_target": false
+            },
+            {
+              "pair": "Streptococcus pneumoniae -> bronchitis",
+              "score": 45.13,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> gastritis",
+              "score": 44.23,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> duodenitis",
+              "score": 43.62,
+              "is_target": false
+            },
+            {
+              "pair": "Streptococcus pneumoniae -> meningitis",
+              "score": 43.31,
+              "is_target": false
+            },
+            {
+              "pair": "Streptococcus pneumoniae -> chronic obstructive pulmonary disease",
+              "score": 40.42,
+              "is_target": false
+            },
+            {
+              "pair": "Streptococcus pneumoniae -> chronic bronchitis",
+              "score": 40.42,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 40.16,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> otitis media",
+              "score": 36.68,
+              "is_target": false
+            },
+            {
+              "pair": "bismuth -> peptic ulcer disease",
+              "score": 36.39,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> periodontitis",
+              "score": 36.07,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 36.07,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> heart failure",
+              "score": 34.71,
+              "is_target": false
+            },
+            {
+              "pair": "simvastatin -> xanthoma",
+              "score": 31.95,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 31.81,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 31.01,
+              "is_target": false
+            },
+            {
+              "pair": "streptomycin -> tuberculosis",
+              "score": 26.37,
+              "is_target": false
+            },
+            {
+              "pair": "angiotensin II -> heart failure",
+              "score": 25.88,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 22.69,
+              "is_target": false
+            },
+            {
+              "pair": "levothyroxine -> cardiac arrest",
+              "score": 18.9,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> aortic valve stenosis",
+              "score": 16.44,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 25,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 213 document(s)",
+            "4082 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "1999-12-31",
+          "evidence": 1589,
+          "ingest": {
+            "europepmc:literature": 1053,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 522,
+            "clinicaltrials": 14
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 1810,
+            "evidence_with_entities": 1790,
+            "pairs_evaluated": 6747,
+            "after_known_filter": 5890,
+            "after_diversity_gate": 128,
+            "after_enrichment": 47,
+            "after_score_threshold": 2,
+            "surfaced": 2,
+            "suppressed_known": 857,
+            "suppressed_enrichment": 81,
+            "suppressed_diversity": 951,
+            "suppressed_score": 45
+          },
+          "target_status": "not_generated",
+          "target_score": null,
+          "target_rank": null,
+          "target_suppression_reason": "",
+          "target_enrichment": null,
+          "target_evidence_count": 0,
+          "false_positives": 2,
+          "top_other_signals": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 60.2
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 59.98
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 792,
+            "trials": 65
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 6747,
+            "known_relationships_suppressed": 857,
+            "enrichment_failures": 81,
+            "diversity_gate_failures": 951,
+            "threshold_failures": 45,
+            "surfaced_signals": 2,
+            "known_filter": {
+              "candidates_checked": 11634,
+              "suppressed_total": 857,
+              "by_provider": {
+                "reference": 792,
+                "trials": 65
+              },
+              "by_reference_source": {
+                "reference:open_targets": 719,
+                "reference:curated": 73
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "simvastatin -> arteriosclerosis disorder: phase>=4 trial registered 1999-10-28"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 60.2,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 59.98,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> carotid stenosis",
+              "score": 51.58,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 50.24,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 50.16,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> carotid stenosis",
+              "score": 49.7,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> gastritis",
+              "score": 49.55,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> atherosclerosis",
+              "score": 44.96,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 44.74,
+              "is_target": false
+            },
+            {
+              "pair": "bismuth -> peptic ulcer disease",
+              "score": 43.66,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> thrombotic disease",
+              "score": 42.85,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> vascular disorder",
+              "score": 42.85,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 42.19,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> peptic ulcer disease",
+              "score": 41.87,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 41.8,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 41.46,
+              "is_target": false
+            },
+            {
+              "pair": "arginine -> erectile dysfunction",
+              "score": 39.74,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 39.61,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> disseminated intravascular coagulation",
+              "score": 38.81,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> periodontitis",
+              "score": 38.17,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> gastric ulcer",
+              "score": 37.91,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> peptic ulcer disease",
+              "score": 37.91,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> gastric ulcer",
+              "score": 37.91,
+              "is_target": false
+            },
+            {
+              "pair": "fluvastatin -> myocardial infarction",
+              "score": 37.11,
+              "is_target": false
+            },
+            {
+              "pair": "cerivastatin -> myocardial infarction",
+              "score": 37.11,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 36.98,
+              "is_target": false
+            },
+            {
+              "pair": "streptomycin -> tuberculosis",
+              "score": 35.4,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> duodenitis",
+              "score": 34.9,
+              "is_target": false
+            },
+            {
+              "pair": "lovastatin -> myocardial infarction",
+              "score": 33.73,
+              "is_target": false
+            },
+            {
+              "pair": "adenosine -> erectile dysfunction",
+              "score": 33.66,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> thrombotic disease",
+              "score": 33.06,
+              "is_target": false
+            },
+            {
+              "pair": "protease -> thrombotic disease",
+              "score": 32.86,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> pulmonary embolism",
+              "score": 29.63,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> pulmonary embolism",
+              "score": 29.01,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> dyspepsia",
+              "score": 28.37,
+              "is_target": false
+            },
+            {
+              "pair": "hydrocortisone -> otitis media",
+              "score": 28.28,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> gastritis",
+              "score": 26.57,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> multidrug-resistant tuberculosis",
+              "score": 25.66,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> drug-resistant tuberculosis",
+              "score": 25.66,
+              "is_target": false
+            },
+            {
+              "pair": "rifabutin -> multidrug-resistant tuberculosis",
+              "score": 25.66,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> tinnitus",
+              "score": 24.1,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombophlebitis",
+              "score": 23.93,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> phlebitis",
+              "score": 23.93,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 22.0,
+              "is_target": false
+            },
+            {
+              "pair": "simvastatin -> xanthoma",
+              "score": 19.72,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> aortic valve stenosis",
+              "score": 14.84,
+              "is_target": false
+            },
+            {
+              "pair": "piretanide -> asthma",
+              "score": 13.08,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 47,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 221 document(s)",
+            "4811 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "2000-12-31",
+          "evidence": 1738,
+          "ingest": {
+            "europepmc:literature": 1061,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 658,
+            "clinicaltrials": 19
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 2155,
+            "evidence_with_entities": 2137,
+            "pairs_evaluated": 7825,
+            "after_known_filter": 6888,
+            "after_diversity_gate": 150,
+            "after_enrichment": 52,
+            "after_score_threshold": 2,
+            "surfaced": 2,
+            "suppressed_known": 937,
+            "suppressed_enrichment": 98,
+            "suppressed_diversity": 1273,
+            "suppressed_score": 50
+          },
+          "target_status": "suppressed_known",
+          "target_score": 43.51,
+          "target_rank": null,
+          "target_suppression_reason": "reference: open_targets approved_indication [CHEMBL1737/MONDO:0015924], undated (approved_only)",
+          "target_enrichment": null,
+          "target_evidence_count": 3,
+          "false_positives": 2,
+          "top_other_signals": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 62.77
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 62.76
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 868,
+            "trials": 69
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 7825,
+            "known_relationships_suppressed": 937,
+            "enrichment_failures": 98,
+            "diversity_gate_failures": 1273,
+            "threshold_failures": 50,
+            "surfaced_signals": 2,
+            "known_filter": {
+              "candidates_checked": 12867,
+              "suppressed_total": 937,
+              "by_provider": {
+                "reference": 868,
+                "trials": 69
+              },
+              "by_reference_source": {
+                "reference:open_targets": 791,
+                "reference:curated": 77
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "simvastatin -> arteriosclerosis disorder: phase>=4 trial registered 1999-10-28"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 62.77,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 62.76,
+              "is_target": false
+            },
+            {
+              "pair": "coenzyme A -> atherosclerosis",
+              "score": 54.96,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> atherosclerosis",
+              "score": 54.07,
+              "is_target": false
+            },
+            {
+              "pair": "amlodipine -> atherosclerosis",
+              "score": 52.09,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> lymphoma",
+              "score": 50.47,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> diabetes mellitus",
+              "score": 49.93,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> erectile dysfunction",
+              "score": 48.17,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 47.69,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> hyperlipidemia",
+              "score": 47.67,
+              "is_target": false
+            },
+            {
+              "pair": "coenzyme A -> hyperlipidemia",
+              "score": 45.23,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 44.25,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 44.09,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> gastritis",
+              "score": 43.66,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> ischemic disease",
+              "score": 41.06,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> myocardial ischemia",
+              "score": 41.06,
+              "is_target": false
+            },
+            {
+              "pair": "lovastatin -> hyperlipidemia",
+              "score": 40.91,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> pulmonary hypertension",
+              "score": 40.58,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> myocardial infarction",
+              "score": 40.12,
+              "is_target": false
+            },
+            {
+              "pair": "fluvastatin -> hyperlipidemia",
+              "score": 40.1,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> heart failure",
+              "score": 38.75,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> venous thromboembolism",
+              "score": 37.73,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 37.43,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> gastritis",
+              "score": 36.33,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> heart failure",
+              "score": 35.74,
+              "is_target": false
+            },
+            {
+              "pair": "amlodipine -> myocardial ischemia",
+              "score": 35.61,
+              "is_target": false
+            },
+            {
+              "pair": "bismuth -> peptic ulcer disease",
+              "score": 35.37,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> thrombotic disease",
+              "score": 33.55,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> vascular disorder",
+              "score": 33.55,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> thrombotic disease",
+              "score": 33.49,
+              "is_target": false
+            },
+            {
+              "pair": "isosorbide dinitrate -> erectile dysfunction",
+              "score": 31.37,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofibrate -> hyperlipidemia",
+              "score": 30.06,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> disseminated intravascular coagulation",
+              "score": 30.05,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> dyspepsia",
+              "score": 29.22,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 28.72,
+              "is_target": false
+            },
+            {
+              "pair": "adenosine -> erectile dysfunction",
+              "score": 28.31,
+              "is_target": false
+            },
+            {
+              "pair": "arginine -> erectile dysfunction",
+              "score": 26.75,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> chronic obstructive pulmonary disease",
+              "score": 26.3,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 25.21,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> duodenitis",
+              "score": 24.81,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> pulmonary embolism",
+              "score": 24.65,
+              "is_target": false
+            },
+            {
+              "pair": "lovastatin -> myocardial infarction",
+              "score": 24.47,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> acne",
+              "score": 23.95,
+              "is_target": false
+            },
+            {
+              "pair": "protease -> thrombotic disease",
+              "score": 23.42,
+              "is_target": false
+            },
+            {
+              "pair": "fluvastatin -> myocardial infarction",
+              "score": 23.24,
+              "is_target": false
+            },
+            {
+              "pair": "cerivastatin -> myocardial infarction",
+              "score": 23.24,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombophlebitis",
+              "score": 21.64,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> phlebitis",
+              "score": 21.64,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 21.62,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> pulmonary embolism",
+              "score": 19.48,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 16.38,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> aortic valve stenosis",
+              "score": 13.84,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 52,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 417 document(s)",
+            "5465 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "2001-12-31",
+          "evidence": 1847,
+          "ingest": {
+            "europepmc:literature": 1055,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 757,
+            "clinicaltrials": 35
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 2249,
+            "evidence_with_entities": 2228,
+            "pairs_evaluated": 8025,
+            "after_known_filter": 7010,
+            "after_diversity_gate": 173,
+            "after_enrichment": 56,
+            "after_score_threshold": 3,
+            "surfaced": 3,
+            "suppressed_known": 1015,
+            "suppressed_enrichment": 117,
+            "suppressed_diversity": 1202,
+            "suppressed_score": 53
+          },
+          "target_status": "suppressed_known",
+          "target_score": 28.84,
+          "target_rank": null,
+          "target_suppression_reason": "reference: open_targets approved_indication [CHEMBL1737/MONDO:0015924], undated (approved_only)",
+          "target_enrichment": null,
+          "target_evidence_count": 2,
+          "false_positives": 3,
+          "top_other_signals": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 63.43
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 61.03
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 55.27
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 921,
+            "trials": 94
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 8025,
+            "known_relationships_suppressed": 1015,
+            "enrichment_failures": 117,
+            "diversity_gate_failures": 1202,
+            "threshold_failures": 53,
+            "surfaced_signals": 3,
+            "known_filter": {
+              "candidates_checked": 13519,
+              "suppressed_total": 1015,
+              "by_provider": {
+                "reference": 921,
+                "trials": 94
+              },
+              "by_reference_source": {
+                "reference:open_targets": 844,
+                "reference:curated": 77
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "simvastatin -> arteriosclerosis disorder: phase>=4 trial registered 1999-10-28"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 63.43,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 61.03,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 55.27,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> erectile dysfunction",
+              "score": 51.93,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 51.02,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 50.81,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> atherosclerosis",
+              "score": 50.06,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> diabetes mellitus",
+              "score": 49.58,
+              "is_target": false
+            },
+            {
+              "pair": "thyroglobulin -> thyroid gland carcinoma",
+              "score": 48.22,
+              "is_target": false
+            },
+            {
+              "pair": "thyroglobulin -> differentiated thyroid carcinoma",
+              "score": 47.01,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral vascular disease",
+              "score": 45.93,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> peptic ulcer disease",
+              "score": 44.91,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> diabetes mellitus",
+              "score": 44.79,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 44.66,
+              "is_target": false
+            },
+            {
+              "pair": "amlodipine -> atherosclerosis",
+              "score": 44.43,
+              "is_target": false
+            },
+            {
+              "pair": "ampicillin -> salmonellosis",
+              "score": 44.29,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> esophagitis",
+              "score": 42.87,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> gastroparesis",
+              "score": 42.69,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> autonomic neuropathy",
+              "score": 42.03,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> dyspepsia",
+              "score": 40.64,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> vascular disorder",
+              "score": 40.16,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> esophagitis",
+              "score": 40.04,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 40.02,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral neuropathy",
+              "score": 39.01,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> duodenal ulcer",
+              "score": 38.27,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> gastric ulcer",
+              "score": 37.96,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> peptic ulcer disease",
+              "score": 37.96,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> duodenal ulcer",
+              "score": 37.96,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> dyspepsia",
+              "score": 37.68,
+              "is_target": false
+            },
+            {
+              "pair": "arginine -> erectile dysfunction",
+              "score": 35.82,
+              "is_target": false
+            },
+            {
+              "pair": "fluvastatin -> hyperlipidemia",
+              "score": 35.58,
+              "is_target": false
+            },
+            {
+              "pair": "amlodipine -> vascular disorder",
+              "score": 35.45,
+              "is_target": false
+            },
+            {
+              "pair": "midodrine -> erectile dysfunction",
+              "score": 34.12,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 34.1,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> heart failure",
+              "score": 34.06,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> thrombotic disease",
+              "score": 33.57,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> hyperlipidemia",
+              "score": 32.64,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> venous thromboembolism",
+              "score": 32.53,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 32.02,
+              "is_target": false
+            },
+            {
+              "pair": "isosorbide dinitrate -> erectile dysfunction",
+              "score": 30.61,
+              "is_target": false
+            },
+            {
+              "pair": "bismuth -> peptic ulcer disease",
+              "score": 29.64,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> osteoporosis",
+              "score": 29.22,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> otitis media",
+              "score": 29.05,
+              "is_target": false
+            },
+            {
+              "pair": "hydrocortisone -> otitis media",
+              "score": 29.05,
+              "is_target": false
+            },
+            {
+              "pair": "lovastatin -> hyperlipidemia",
+              "score": 29.01,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 28.99,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> thrombotic disease",
+              "score": 28.71,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> disseminated intravascular coagulation",
+              "score": 27.82,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 26.53,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> dyspepsia",
+              "score": 26.53,
+              "is_target": false
+            },
+            {
+              "pair": "protease -> thrombotic disease",
+              "score": 22.62,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombophlebitis",
+              "score": 20.22,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> phlebitis",
+              "score": 20.22,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> pulmonary embolism",
+              "score": 18.2,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> pulmonary embolism",
+              "score": 17.89,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> aortic valve stenosis",
+              "score": 13.22,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 56,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 402 document(s)",
+            "5635 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "2002-12-31",
+          "evidence": 1950,
+          "ingest": {
+            "europepmc:literature": 1055,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 853,
+            "clinicaltrials": 42
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 2395,
+            "evidence_with_entities": 2371,
+            "pairs_evaluated": 8519,
+            "after_known_filter": 7429,
+            "after_diversity_gate": 210,
+            "after_enrichment": 64,
+            "after_score_threshold": 3,
+            "surfaced": 3,
+            "suppressed_known": 1090,
+            "suppressed_enrichment": 146,
+            "suppressed_diversity": 1276,
+            "suppressed_score": 61
+          },
+          "target_status": "suppressed_known",
+          "target_score": 40.68,
+          "target_rank": null,
+          "target_suppression_reason": "reference: open_targets approved_indication [CHEMBL1737/MONDO:0015924], undated (approved_only)",
+          "target_enrichment": null,
+          "target_evidence_count": 7,
+          "false_positives": 3,
+          "top_other_signals": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 73.99
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 73.97
+            },
+            {
+              "pair": "atorvastatin -> diabetes mellitus",
+              "score": 57.37
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 961,
+            "trials": 129
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 8519,
+            "known_relationships_suppressed": 1090,
+            "enrichment_failures": 146,
+            "diversity_gate_failures": 1276,
+            "threshold_failures": 61,
+            "surfaced_signals": 3,
+            "known_filter": {
+              "candidates_checked": 14304,
+              "suppressed_total": 1090,
+              "by_provider": {
+                "reference": 961,
+                "trials": 129
+              },
+              "by_reference_source": {
+                "reference:open_targets": 880,
+                "reference:curated": 81
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "simvastatin -> endocrine pancreas disorder: phase>=4 trial registered 1999-10-28"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "heparin -> vascular disorder",
+              "score": 73.99,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombotic disease",
+              "score": 73.97,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> diabetes mellitus",
+              "score": 57.37,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 52.82,
+              "is_target": false
+            },
+            {
+              "pair": "adenosine -> erectile dysfunction",
+              "score": 52.69,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> atherosclerosis",
+              "score": 50.31,
+              "is_target": false
+            },
+            {
+              "pair": "diclofenac -> arthropathy",
+              "score": 49.89,
+              "is_target": false
+            },
+            {
+              "pair": "thyroglobulin -> thyroid gland carcinoma",
+              "score": 48.82,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 48.14,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 48.03,
+              "is_target": false
+            },
+            {
+              "pair": "thyroglobulin -> differentiated thyroid carcinoma",
+              "score": 47.95,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> heparin-induced thrombocytopenia",
+              "score": 45.56,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> kidney failure",
+              "score": 44.56,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> venous thromboembolism",
+              "score": 44.19,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> thrombotic disease",
+              "score": 43.31,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> vascular disorder",
+              "score": 43.31,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> heart failure",
+              "score": 41.14,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 41.12,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> myocardial infarction",
+              "score": 40.89,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> erectile dysfunction",
+              "score": 40.53,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> chronic obstructive pulmonary disease",
+              "score": 40.18,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> spondylitis",
+              "score": 39.77,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> peptic ulcer disease",
+              "score": 39.77,
+              "is_target": false
+            },
+            {
+              "pair": "ceftriaxone -> salmonellosis",
+              "score": 38.53,
+              "is_target": false
+            },
+            {
+              "pair": "ampicillin -> salmonellosis",
+              "score": 38.53,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> lipodystrophy",
+              "score": 38.42,
+              "is_target": false
+            },
+            {
+              "pair": "protease -> lipodystrophy",
+              "score": 38.42,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> lipodystrophy",
+              "score": 38.42,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral neuropathy",
+              "score": 38.31,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> heart failure",
+              "score": 38.12,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> carotid stenosis",
+              "score": 36.88,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> diabetic neuropathy",
+              "score": 36.7,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 36.17,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> thrombotic disease",
+              "score": 35.77,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral vascular disease",
+              "score": 34.89,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> pulmonary hypertension",
+              "score": 34.08,
+              "is_target": false
+            },
+            {
+              "pair": "amlodipine -> atherosclerosis",
+              "score": 34.04,
+              "is_target": false
+            },
+            {
+              "pair": "protein C -> myocardial infarction",
+              "score": 33.75,
+              "is_target": false
+            },
+            {
+              "pair": "protein C -> myocardial disorder",
+              "score": 33.75,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombophlebitis",
+              "score": 33.44,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> phlebitis",
+              "score": 33.44,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congenital heart disease",
+              "score": 33.29,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> hyperlipidemia",
+              "score": 33.0,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> salmonellosis",
+              "score": 30.75,
+              "is_target": false
+            },
+            {
+              "pair": "nitroprusside -> erectile dysfunction",
+              "score": 30.27,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> premature ejaculation",
+              "score": 30.22,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> premature ejaculation",
+              "score": 26.64,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> disseminated intravascular coagulation",
+              "score": 26.44,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> autonomic neuropathy",
+              "score": 26.42,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> dyspepsia",
+              "score": 26.38,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> peptic ulcer disease",
+              "score": 25.27,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> esophagitis",
+              "score": 25.27,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> gastric ulcer",
+              "score": 25.18,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> tinnitus",
+              "score": 23.76,
+              "is_target": false
+            },
+            {
+              "pair": "fluvastatin -> hyperlipidemia",
+              "score": 23.56,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 23.31,
+              "is_target": false
+            },
+            {
+              "pair": "lovastatin -> hyperlipidemia",
+              "score": 22.27,
+              "is_target": false
+            },
+            {
+              "pair": "protease -> thrombotic disease",
+              "score": 22.18,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> periodontitis",
+              "score": 21.27,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 21.27,
+              "is_target": false
+            },
+            {
+              "pair": "arginine -> erectile dysfunction",
+              "score": 17.86,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> pulmonary embolism",
+              "score": 17.47,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> pulmonary embolism",
+              "score": 17.25,
+              "is_target": false
+            },
+            {
+              "pair": "piretanide -> asthma",
+              "score": 12.34,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 64,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 445 document(s)",
+            "5943 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "2003-12-31",
+          "evidence": 2012,
+          "ingest": {
+            "europepmc:literature": 1047,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 902,
+            "clinicaltrials": 63
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 2393,
+            "evidence_with_entities": 2366,
+            "pairs_evaluated": 8070,
+            "after_known_filter": 6826,
+            "after_diversity_gate": 253,
+            "after_enrichment": 79,
+            "after_score_threshold": 1,
+            "surfaced": 1,
+            "suppressed_known": 1244,
+            "suppressed_enrichment": 174,
+            "suppressed_diversity": 1102,
+            "suppressed_score": 78
+          },
+          "target_status": "suppressed_known",
+          "target_score": 36.06,
+          "target_rank": null,
+          "target_suppression_reason": "reference: open_targets approved_indication [CHEMBL1737/MONDO:0015924], undated (approved_only)",
+          "target_enrichment": null,
+          "target_evidence_count": 3,
+          "false_positives": 1,
+          "top_other_signals": [
+            {
+              "pair": "atorvastatin -> diabetes mellitus",
+              "score": 64.68
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 1013,
+            "trials": 231
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 8070,
+            "known_relationships_suppressed": 1244,
+            "enrichment_failures": 174,
+            "diversity_gate_failures": 1102,
+            "threshold_failures": 78,
+            "surfaced_signals": 1,
+            "known_filter": {
+              "candidates_checked": 13655,
+              "suppressed_total": 1244,
+              "by_provider": {
+                "reference": 1013,
+                "trials": 231
+              },
+              "by_reference_source": {
+                "reference:open_targets": 929,
+                "reference:curated": 84
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "warfarin -> aortic valve disorder: phase>=4 trial registered 2003-01-27"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "atorvastatin -> diabetes mellitus",
+              "score": 64.68,
+              "is_target": false
+            },
+            {
+              "pair": "angiotensin II -> diabetes mellitus",
+              "score": 53.66,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> gastroenteritis",
+              "score": 52.76,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> venous thromboembolism",
+              "score": 52.37,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> myocardial infarction",
+              "score": 51.97,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 51.58,
+              "is_target": false
+            },
+            {
+              "pair": "thyroglobulin -> thyroid gland carcinoma",
+              "score": 51.14,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> transient ischemic attack",
+              "score": 50.95,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> brain ischemia",
+              "score": 50.95,
+              "is_target": false
+            },
+            {
+              "pair": "thyroglobulin -> differentiated thyroid carcinoma",
+              "score": 50.58,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 49.48,
+              "is_target": false
+            },
+            {
+              "pair": "diclofenac -> arthropathy",
+              "score": 47.83,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> neutropenia",
+              "score": 47.45,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 47.42,
+              "is_target": false
+            },
+            {
+              "pair": "coenzyme A -> atherosclerosis",
+              "score": 46.6,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> gastritis",
+              "score": 46.42,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> heart failure",
+              "score": 46.3,
+              "is_target": false
+            },
+            {
+              "pair": "adenosine -> erectile dysfunction",
+              "score": 45.97,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> prostate cancer",
+              "score": 45.12,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> myocardial infarction",
+              "score": 44.73,
+              "is_target": false
+            },
+            {
+              "pair": "coenzyme A -> hyperlipidemia",
+              "score": 43.74,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 43.4,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> vertebral artery dissection",
+              "score": 43.28,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> cervical artery dissection",
+              "score": 43.28,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> vertebral artery dissection",
+              "score": 43.28,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> lymphoma",
+              "score": 42.79,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> neutropenia",
+              "score": 42.56,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> agranulocytosis",
+              "score": 42.56,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> proteinuria",
+              "score": 42.12,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> anthrax infection",
+              "score": 41.78,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> kidney failure",
+              "score": 41.58,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 41.5,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> depressive disorder",
+              "score": 41.27,
+              "is_target": false
+            },
+            {
+              "pair": "Bacillus anthracis -> anthrax infection",
+              "score": 41.16,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> periodontitis",
+              "score": 40.66,
+              "is_target": false
+            },
+            {
+              "pair": "pitavastatin -> diabetes mellitus",
+              "score": 40.61,
+              "is_target": false
+            },
+            {
+              "pair": "cerivastatin -> diabetes mellitus",
+              "score": 40.4,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> peripheral vascular disease",
+              "score": 40.15,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> gastroparesis",
+              "score": 39.01,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> peptic ulcer disease",
+              "score": 38.69,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> gastritis",
+              "score": 38.45,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> thrombophlebitis",
+              "score": 37.43,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> phlebitis",
+              "score": 37.43,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> pulmonary hypertension",
+              "score": 37.21,
+              "is_target": false
+            },
+            {
+              "pair": "angiotensin II -> heart failure",
+              "score": 35.88,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congestive heart failure",
+              "score": 35.87,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congenital heart disease",
+              "score": 35.69,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> lipodystrophy",
+              "score": 35.55,
+              "is_target": false
+            },
+            {
+              "pair": "protease -> lipodystrophy",
+              "score": 35.55,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> lipodystrophy",
+              "score": 35.55,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> carotid stenosis",
+              "score": 35.12,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> carotid stenosis",
+              "score": 35.12,
+              "is_target": false
+            },
+            {
+              "pair": "ceftriaxone -> salmonellosis",
+              "score": 34.97,
+              "is_target": false
+            },
+            {
+              "pair": "ampicillin -> salmonellosis",
+              "score": 34.97,
+              "is_target": false
+            },
+            {
+              "pair": "clavulanate -> sinusitis",
+              "score": 34.79,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> erectile dysfunction",
+              "score": 34.45,
+              "is_target": false
+            },
+            {
+              "pair": "digoxin -> kidney failure",
+              "score": 34.42,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> esophagitis",
+              "score": 33.64,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> heart failure",
+              "score": 32.19,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> esophagitis",
+              "score": 31.71,
+              "is_target": false
+            },
+            {
+              "pair": "fluvastatin -> hyperlipidemia",
+              "score": 30.96,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 30.86,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> gastric ulcer",
+              "score": 30.83,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> duodenal ulcer",
+              "score": 30.83,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> lung disorder",
+              "score": 30.02,
+              "is_target": false
+            },
+            {
+              "pair": "lovastatin -> hyperlipidemia",
+              "score": 29.68,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 28.91,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> duodenitis",
+              "score": 28.33,
+              "is_target": false
+            },
+            {
+              "pair": "serotonin -> mood disorder",
+              "score": 26.17,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> premature ejaculation",
+              "score": 25.79,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> otitis media",
+              "score": 25.76,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral neuropathy",
+              "score": 25.41,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> chronic obstructive pulmonary disease",
+              "score": 24.02,
+              "is_target": false
+            },
+            {
+              "pair": "pentoxifylline -> erectile dysfunction",
+              "score": 23.98,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral vascular disease",
+              "score": 23.31,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> congestive heart failure",
+              "score": 22.19,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> premature ejaculation",
+              "score": 21.85,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 21.56,
+              "is_target": false
+            },
+            {
+              "pair": "arginine -> erectile dysfunction",
+              "score": 15.95,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 79,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 381 document(s)",
+            "5471 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "2004-12-31",
+          "evidence": 2119,
+          "ingest": {
+            "europepmc:literature": 1062,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 963,
+            "clinicaltrials": 94
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 2386,
+            "evidence_with_entities": 2358,
+            "pairs_evaluated": 8345,
+            "after_known_filter": 7012,
+            "after_diversity_gate": 302,
+            "after_enrichment": 107,
+            "after_score_threshold": 6,
+            "surfaced": 6,
+            "suppressed_known": 1333,
+            "suppressed_enrichment": 195,
+            "suppressed_diversity": 1042,
+            "suppressed_score": 101
+          },
+          "target_status": "suppressed_known",
+          "target_score": 37.34,
+          "target_rank": null,
+          "target_suppression_reason": "reference: open_targets approved_indication [CHEMBL1737/MONDO:0015924], undated (approved_only)",
+          "target_enrichment": null,
+          "target_evidence_count": 10,
+          "false_positives": 6,
+          "top_other_signals": [
+            {
+              "pair": "prothrombin -> atrial fibrillation",
+              "score": 68.28
+            },
+            {
+              "pair": "aspirin -> diabetes mellitus",
+              "score": 59.16
+            },
+            {
+              "pair": "warfarin -> transient ischemic attack",
+              "score": 56.34
+            },
+            {
+              "pair": "warfarin -> brain ischemia",
+              "score": 56.34
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 56.29
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 1030,
+            "trials": 303
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 8345,
+            "known_relationships_suppressed": 1333,
+            "enrichment_failures": 195,
+            "diversity_gate_failures": 1042,
+            "threshold_failures": 101,
+            "surfaced_signals": 6,
+            "known_filter": {
+              "candidates_checked": 14547,
+              "suppressed_total": 1333,
+              "by_provider": {
+                "reference": 1030,
+                "trials": 303
+              },
+              "by_reference_source": {
+                "reference:open_targets": 933,
+                "reference:curated": 97
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "warfarin -> aortic valve disorder: phase>=4 trial registered 2003-01-27"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "prothrombin -> atrial fibrillation",
+              "score": 68.28,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> diabetes mellitus",
+              "score": 59.16,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> transient ischemic attack",
+              "score": 56.34,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> brain ischemia",
+              "score": 56.34,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 56.29,
+              "is_target": false
+            },
+            {
+              "pair": "phentolamine -> erectile dysfunction",
+              "score": 55.69,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> erectile dysfunction",
+              "score": 54.79,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> neutropenia",
+              "score": 53.94,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> diabetes mellitus",
+              "score": 53.47,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> gastric cancer",
+              "score": 52.69,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> atrial fibrillation",
+              "score": 52.45,
+              "is_target": false
+            },
+            {
+              "pair": "vincristine -> B-cell non-Hodgkin lymphoma",
+              "score": 51.27,
+              "is_target": false
+            },
+            {
+              "pair": "cyclophosphamide -> B-cell non-Hodgkin lymphoma",
+              "score": 51.27,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> type 2 diabetes mellitus",
+              "score": 51.04,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 50.22,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 50.05,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> proteinuria",
+              "score": 49.91,
+              "is_target": false
+            },
+            {
+              "pair": "Pseudomonas aeruginosa -> autosomal recessive disease",
+              "score": 49.9,
+              "is_target": false
+            },
+            {
+              "pair": "Pseudomonas aeruginosa -> cystic fibrosis",
+              "score": 49.9,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> cystic fibrosis",
+              "score": 49.9,
+              "is_target": false
+            },
+            {
+              "pair": "clarithromycin -> MALT lymphoma",
+              "score": 49.58,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> MALT lymphoma",
+              "score": 49.58,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> Alzheimer disease",
+              "score": 48.91,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> chronic kidney disease",
+              "score": 48.79,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> thrombophilia",
+              "score": 48.67,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> gastric cancer",
+              "score": 48.49,
+              "is_target": false
+            },
+            {
+              "pair": "clarithromycin -> gastric mucosa-associated lymphoid tissue lymphoma",
+              "score": 47.32,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> gastric mucosa-associated lymphoid tissue lymphoma",
+              "score": 47.32,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> gastric non-hodgkin lymphoma",
+              "score": 47.32,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral neuropathy",
+              "score": 47.21,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> MALT lymphoma",
+              "score": 47.18,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> prostate cancer",
+              "score": 46.96,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> kidney failure",
+              "score": 46.72,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> vascular disorder",
+              "score": 45.59,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> myocardial infarction",
+              "score": 45.24,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> thrombotic disease",
+              "score": 44.58,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> vascular disorder",
+              "score": 44.51,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> periodontitis",
+              "score": 44.32,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 44.32,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 43.73,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> thrombotic disease",
+              "score": 43.26,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> myocardial infarction",
+              "score": 42.87,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> gastritis",
+              "score": 42.28,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> gastroenteritis",
+              "score": 41.18,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> heart failure",
+              "score": 40.83,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> carotid stenosis",
+              "score": 40.83,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> venous thromboembolism",
+              "score": 40.38,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> proteinuria",
+              "score": 39.77,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> sexual disorder",
+              "score": 39.44,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> atherosclerosis",
+              "score": 39.44,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> neutropenia",
+              "score": 39.28,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> agranulocytosis",
+              "score": 39.28,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> ischemic stroke",
+              "score": 39.11,
+              "is_target": false
+            },
+            {
+              "pair": "ampicillin -> mastitis",
+              "score": 39.06,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> heart failure",
+              "score": 38.9,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> inflammatory bowel disease",
+              "score": 38.56,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> hyperplasia",
+              "score": 38.46,
+              "is_target": false
+            },
+            {
+              "pair": "nitroprusside -> erectile dysfunction",
+              "score": 38.44,
+              "is_target": false
+            },
+            {
+              "pair": "erythromycin -> atopic eczema",
+              "score": 38.35,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> osteoporosis",
+              "score": 37.95,
+              "is_target": false
+            },
+            {
+              "pair": "warfarin -> carotid stenosis",
+              "score": 37.72,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> gastroenteritis",
+              "score": 37.44,
+              "is_target": false
+            },
+            {
+              "pair": "aldosterone -> congestive heart failure",
+              "score": 37.23,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congestive heart failure",
+              "score": 36.92,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> peripheral vascular disease",
+              "score": 36.78,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> pulmonary hypertension",
+              "score": 36.2,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> transient ischemic attack",
+              "score": 35.48,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> chronic obstructive pulmonary disease",
+              "score": 35.2,
+              "is_target": false
+            },
+            {
+              "pair": "diclofenac -> arthropathy",
+              "score": 34.43,
+              "is_target": false
+            },
+            {
+              "pair": "coenzyme A -> atherosclerosis",
+              "score": 33.84,
+              "is_target": false
+            },
+            {
+              "pair": "benzimidazole -> peptic ulcer disease",
+              "score": 33.61,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> atherosclerosis",
+              "score": 33.47,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> premature ejaculation",
+              "score": 33.04,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> dyspepsia",
+              "score": 33.0,
+              "is_target": false
+            },
+            {
+              "pair": "clavulanate -> sinusitis",
+              "score": 32.41,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> esophagitis",
+              "score": 32.03,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> myocardial infarction",
+              "score": 32.01,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> depressive disorder",
+              "score": 31.86,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> thrombotic disease",
+              "score": 31.81,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral vascular disease",
+              "score": 31.27,
+              "is_target": false
+            },
+            {
+              "pair": "streptomycin -> tuberculosis",
+              "score": 30.35,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 30.35,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> gastric ulcer",
+              "score": 30.2,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> peptic ulcer disease",
+              "score": 30.2,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> pulmonary hypertension",
+              "score": 30.13,
+              "is_target": false
+            },
+            {
+              "pair": "norfloxacin -> gastroenteritis",
+              "score": 30.1,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> diabetic neuropathy",
+              "score": 29.8,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 29.3,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> peripheral vascular disease",
+              "score": 28.85,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> duodenal ulcer",
+              "score": 28.82,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> disseminated intravascular coagulation",
+              "score": 28.72,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congenital heart disease",
+              "score": 28.54,
+              "is_target": false
+            },
+            {
+              "pair": "ticlopidine -> myocardial infarction",
+              "score": 28.52,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 28.44,
+              "is_target": false
+            },
+            {
+              "pair": "Bacillus anthracis -> anthrax infection",
+              "score": 28.2,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> dyspepsia",
+              "score": 28.1,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> esophagitis",
+              "score": 27.94,
+              "is_target": false
+            },
+            {
+              "pair": "thrombin -> arterial occlusion",
+              "score": 27.65,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> anthrax infection",
+              "score": 27.19,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide synthase -> heart failure",
+              "score": 26.1,
+              "is_target": false
+            },
+            {
+              "pair": "angiotensin II -> hyperlipidemia",
+              "score": 25.65,
+              "is_target": false
+            },
+            {
+              "pair": "arginine -> erectile dysfunction",
+              "score": 25.52,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> otitis media",
+              "score": 25.0,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> tinnitus",
+              "score": 23.5,
+              "is_target": false
+            },
+            {
+              "pair": "serotonin -> mood disorder",
+              "score": 21.3,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 20.49,
+              "is_target": false
+            },
+            {
+              "pair": "digoxin -> kidney failure",
+              "score": 15.93,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 107,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 267 document(s)",
+            "focus error: europepmc:literature[thrombin|vascular disorder]: GET failed after retries: https://www.ebi.ac.uk/europepmc/webservices/rest/search :: [Errno 28] No space left on device",
+            "focus error: trials[thrombin|vascular disorder]: GET failed after retries: https://clinicaltrials.gov/api/v2/studies :: [Errno 28] No space left on device",
+            "5668 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        },
+        {
+          "cutoff": "2005-06-01",
+          "evidence": 2133,
+          "ingest": {
+            "europepmc:literature": 1053,
+            "europepmc:preprint": 0,
+            "europepmc:patent": 978,
+            "clinicaltrials": 102
+          },
+          "ingest_errors": [],
+          "funnel": {
+            "evidence_ingested": 2385,
+            "evidence_with_entities": 2355,
+            "pairs_evaluated": 8475,
+            "after_known_filter": 7048,
+            "after_diversity_gate": 273,
+            "after_enrichment": 78,
+            "after_score_threshold": 2,
+            "surfaced": 2,
+            "suppressed_known": 1427,
+            "suppressed_enrichment": 195,
+            "suppressed_diversity": 1009,
+            "suppressed_score": 76
+          },
+          "target_status": "suppressed_known",
+          "target_score": 47.08,
+          "target_rank": null,
+          "target_suppression_reason": "reference: curated curated_approval, known since 2005",
+          "target_enrichment": null,
+          "target_evidence_count": 20,
+          "false_positives": 2,
+          "top_other_signals": [
+            {
+              "pair": "ciprofloxacin -> cystic fibrosis",
+              "score": 62.07
+            },
+            {
+              "pair": "atorvastatin -> proteinuria",
+              "score": 56.92
+            }
+          ],
+          "known_provider_counts": {
+            "reference": 1118,
+            "trials": 309
+          },
+          "suppression_metrics": {
+            "candidates_evaluated": 8475,
+            "known_relationships_suppressed": 1427,
+            "enrichment_failures": 195,
+            "diversity_gate_failures": 1009,
+            "threshold_failures": 76,
+            "surfaced_signals": 2,
+            "known_filter": {
+              "candidates_checked": 14460,
+              "suppressed_total": 1427,
+              "by_provider": {
+                "reference": 1118,
+                "trials": 309
+              },
+              "by_reference_source": {
+                "reference:open_targets": 1025,
+                "reference:curated": 93
+              },
+              "examples": {
+                "reference": "urapidil -> arterial disorder: open_targets approved_indication [CHEMBL279229/MONDO:0005044] via child hypertensive disorder, undated (approved_only)",
+                "trials": "warfarin -> aortic valve disorder: phase>=4 trial registered 2003-01-27"
+              },
+              "providers_active": [
+                "reference",
+                "trials"
+              ]
+            }
+          },
+          "gate_passing": [
+            {
+              "pair": "ciprofloxacin -> cystic fibrosis",
+              "score": 62.07,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> proteinuria",
+              "score": 56.92,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> heart failure",
+              "score": 54.29,
+              "is_target": false
+            },
+            {
+              "pair": "ceftriaxone -> salmonellosis",
+              "score": 50.43,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> gastric cancer",
+              "score": 48.56,
+              "is_target": false
+            },
+            {
+              "pair": "clavulanate -> pneumonia",
+              "score": 47.55,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> kidney failure",
+              "score": 47.45,
+              "is_target": false
+            },
+            {
+              "pair": "clarithromycin -> lymphoma",
+              "score": 47.18,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congestive heart failure",
+              "score": 46.65,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> prostate cancer",
+              "score": 46.3,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> multiple sclerosis",
+              "score": 46.15,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> lymphoma",
+              "score": 45.8,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> thrombotic disease",
+              "score": 45.24,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> vascular disorder",
+              "score": 45.24,
+              "is_target": false
+            },
+            {
+              "pair": "clarithromycin -> MALT lymphoma",
+              "score": 44.66,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> MALT lymphoma",
+              "score": 44.66,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> MALT lymphoma",
+              "score": 44.66,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> gastric cancer",
+              "score": 44.51,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> AIDS",
+              "score": 44.28,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> diabetes mellitus",
+              "score": 44.24,
+              "is_target": false
+            },
+            {
+              "pair": "omeprazole -> gastritis",
+              "score": 44.21,
+              "is_target": false
+            },
+            {
+              "pair": "angiotensin II -> heart failure",
+              "score": 43.45,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> Alzheimer disease",
+              "score": 42.99,
+              "is_target": false
+            },
+            {
+              "pair": "ampicillin -> salmonellosis",
+              "score": 42.85,
+              "is_target": false
+            },
+            {
+              "pair": "nitric oxide -> erectile dysfunction",
+              "score": 42.51,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> myocardial infarction",
+              "score": 42.2,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> congenital heart disease",
+              "score": 42.19,
+              "is_target": false
+            },
+            {
+              "pair": "metronidazole -> periodontitis",
+              "score": 42.17,
+              "is_target": false
+            },
+            {
+              "pair": "rofecoxib -> arthropathy",
+              "score": 42.16,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> lung disorder",
+              "score": 42.04,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> gastroenteritis",
+              "score": 41.71,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> cystic fibrosis",
+              "score": 40.48,
+              "is_target": false
+            },
+            {
+              "pair": "heparin -> venous thromboembolism",
+              "score": 39.9,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> gastroenteritis",
+              "score": 39.25,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> enteritis",
+              "score": 38.94,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> proteinuria",
+              "score": 38.75,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> myocardial infarction",
+              "score": 38.65,
+              "is_target": false
+            },
+            {
+              "pair": "aspirin -> chronic kidney disease",
+              "score": 38.56,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> myocardial infarction",
+              "score": 37.89,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> asthma",
+              "score": 37.47,
+              "is_target": false
+            },
+            {
+              "pair": "diclofenac -> arthropathy",
+              "score": 37.4,
+              "is_target": false
+            },
+            {
+              "pair": "plasminogen -> brain infarction",
+              "score": 37.25,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> periodontitis",
+              "score": 37.05,
+              "is_target": false
+            },
+            {
+              "pair": "ibuprofen -> spondylitis",
+              "score": 36.5,
+              "is_target": false
+            },
+            {
+              "pair": "alprostadil -> prostate cancer",
+              "score": 35.94,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> pulmonary hypertension",
+              "score": 35.65,
+              "is_target": false
+            },
+            {
+              "pair": "guanosine -> erectile dysfunction",
+              "score": 34.75,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> mastitis",
+              "score": 34.68,
+              "is_target": false
+            },
+            {
+              "pair": "pravastatin -> hyperlipidemia",
+              "score": 34.23,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> peripheral vascular disease",
+              "score": 33.85,
+              "is_target": false
+            },
+            {
+              "pair": "amoxicillin -> salmonellosis",
+              "score": 33.71,
+              "is_target": false
+            },
+            {
+              "pair": "Bacillus anthracis -> anthrax infection",
+              "score": 32.37,
+              "is_target": false
+            },
+            {
+              "pair": "acetylcholine -> hypertensive disorder",
+              "score": 31.77,
+              "is_target": false
+            },
+            {
+              "pair": "mycophenolate mofetil -> macrophagic myofasciitis",
+              "score": 31.6,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> pulmonary embolism",
+              "score": 31.6,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> aortic valve stenosis",
+              "score": 31.45,
+              "is_target": false
+            },
+            {
+              "pair": "urokinase -> thrombotic disease",
+              "score": 31.4,
+              "is_target": false
+            },
+            {
+              "pair": "ticlopidine -> brain infarction",
+              "score": 31.2,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> tuberculosis",
+              "score": 29.86,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> esophagitis",
+              "score": 29.54,
+              "is_target": false
+            },
+            {
+              "pair": "lansoprazole -> esophagitis",
+              "score": 29.54,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> depressive disorder",
+              "score": 29.4,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> osteoporosis",
+              "score": 29.27,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> gastroparesis",
+              "score": 29.19,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> inflammatory bowel disease",
+              "score": 28.49,
+              "is_target": false
+            },
+            {
+              "pair": "ciprofloxacin -> anthrax infection",
+              "score": 28.34,
+              "is_target": false
+            },
+            {
+              "pair": "furosemide -> chronic obstructive pulmonary disease",
+              "score": 28.34,
+              "is_target": false
+            },
+            {
+              "pair": "rabeprazole -> dyspepsia",
+              "score": 27.99,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> dyspepsia",
+              "score": 27.99,
+              "is_target": false
+            },
+            {
+              "pair": "pantoprazole -> peptic ulcer disease",
+              "score": 27.82,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> sexual disorder",
+              "score": 27.14,
+              "is_target": false
+            },
+            {
+              "pair": "sildenafil -> premature ejaculation",
+              "score": 26.42,
+              "is_target": false
+            },
+            {
+              "pair": "nicorandil -> erectile dysfunction",
+              "score": 26.12,
+              "is_target": false
+            },
+            {
+              "pair": "phentolamine -> erectile dysfunction",
+              "score": 24.91,
+              "is_target": false
+            },
+            {
+              "pair": "atorvastatin -> xanthoma",
+              "score": 24.21,
+              "is_target": false
+            },
+            {
+              "pair": "nitroprusside -> erectile dysfunction",
+              "score": 20.79,
+              "is_target": false
+            },
+            {
+              "pair": "digoxin -> kidney failure",
+              "score": 13.58,
+              "is_target": false
+            },
+            {
+              "pair": "piretanide -> asthma",
+              "score": 12.14,
+              "is_target": false
+            }
+          ],
+          "target_rank_of_eligible": null,
+          "eligible_pairs": 78,
+          "notes": [
+            "focused pass examined 20 pair(s) and added 252 document(s)",
+            "5766 pair(s) below min_cooccurrence=2 were not tested"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -113,6 +113,7 @@ class Lexicon:
     stats: dict[str, int] = field(default_factory=dict)
     by_id: dict[str, EntityRef] = field(default_factory=dict)
     parents: dict[str, list[str]] = field(default_factory=dict)
+    _children: dict[str, list[str]] | None = None
 
     # -- construction -------------------------------------------------------
 
@@ -246,6 +247,25 @@ class Lexicon:
             if parent is not None:
                 out.append(parent)
         return out
+
+    def children_of(self, entity: EntityRef) -> list[EntityRef]:
+        """Immediate subclasses, from an inverted view of the parent map.
+
+        Built once on first use: the reference layer needs it to notice that an
+        approval recorded against a narrow subtype also settles the broader
+        term a rolled-up candidate sits on.
+        """
+        if self._children is None:
+            inverted: dict[str, list[str]] = {}
+            for child, parents in self.parents.items():
+                for parent in parents:
+                    inverted.setdefault(parent, []).append(child)
+            self._children = inverted
+        return [
+            self.by_id[cid]
+            for cid in self._children.get(entity.id, ())
+            if cid in self.by_id
+        ]
 
     def resolve(
         self,

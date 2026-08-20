@@ -12,20 +12,51 @@ silently score a miss. Every provider therefore declares whether it can answer
 
 Providers
 ---------
+ReferenceIndications the real reference layer: an indexed lookup over the
+                     imported indication store (Open Targets / ChEMBL, plus the
+                     curated overlay), keyed on canonical RxNorm and MONDO ids.
+                     See the `UndatedPolicy` note below for how it handles time.
 CuratedIndications   time-aware. Hand-compiled public approval records with the
                      year each indication became recognised. Seed data - see the
                      header of data/reference/known_indications.tsv for its
-                     provenance and limits.
+                     provenance and limits. Superseded by ReferenceIndications
+                     for live use; retained because it is the only *dated*
+                     source and so the only one a strict backtest may use.
 TrialDerivedKnown    time-aware. A phase 3/4 trial of exactly this pair,
                      registered before the cutoff, means the indication was
                      already being pursued - not a fresh hypothesis.
 FdaLabelIndications  live only. openFDA drug labels; reflects current labelling,
                      so it is excluded from backtests.
+
+The undated-reference problem
+-----------------------------
+No public indication reference of usable scale dates its assertions at the
+indication level. Open Targets and ChEMBL both say *that* a drug treats a
+disease, never *since when*. That leaves an unavoidable choice inside a
+backtest, and rather than bury it, the policy is an explicit setting:
+
+  SUPPRESS_ALL   any reference hit suppresses. Correct for live operation,
+                 where "is this known?" means "known now". Inside a backtest it
+                 is anachronistic: it suppresses a pair at 1998 on the strength
+                 of a 2024 reference. Note the direction of that error - it can
+                 only cause misses, never a fabricated recovery.
+  APPROVED_ONLY  undated rows suppress only when the reference records an
+                 approved indication, ignoring phase-1 speculation. Still
+                 anachronistic, but confined to relationships that really did
+                 become standard of care.
+  DATED_ONLY     only rows carrying an indication-level year suppress, compared
+                 against the cutoff. The only strictly leak-free policy, and
+                 therefore the default whenever `as_of` is set.
+
+The backtest reports results under more than one policy, because the honest
+answer to "does the reference layer help?" depends on this choice and hiding it
+would make the numbers meaningless.
 """
 from __future__ import annotations
 
 import csv
 from dataclasses import dataclass, field
+from enum import Enum
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Protocol
@@ -47,6 +78,125 @@ class KnownProvider(Protocol):
     supports_as_of: bool
 
     def check(self, candidate: Candidate, as_of: datetime | None) -> KnownVerdict: ...
+
+
+
+
+class UndatedPolicy(str, Enum):
+    """What an undated reference assertion may do. See the module docstring."""
+
+    SUPPRESS_ALL = "suppress_all"
+    APPROVED_ONLY = "approved_only"
+    DATED_ONLY = "dated_only"
+
+
+class ReferenceIndications:
+    """Indexed lookup over the imported indication reference.
+
+    Deterministic by construction: a candidate is reduced to its canonical
+    (drug_id, disease_id) pair, that pair is looked up, and the verdict is a
+    function of the rows returned. No string comparison, no heuristics.
+
+    Ontology neighbours are consulted because the normaliser rolls disease
+    mentions up one level: a candidate may sit at "pulmonary hypertension"
+    while the reference records the approval against its child "pulmonary
+    arterial hypertension". Matching only the exact pair would let the parent
+    candidate through as though it were novel. Every neighbour match records
+    which relation produced it.
+    """
+
+    name = "reference"
+    supports_as_of = True
+
+    def __init__(
+        self,
+        index: dict | None = None,
+        store=None,
+        lexicon=None,
+        undated_policy: UndatedPolicy = UndatedPolicy.SUPPRESS_ALL,
+        use_ontology_neighbours: bool = True,
+    ) -> None:
+        if index is None:
+            if store is None:
+                from ..storage.reference_db import IndicationReferenceStore
+
+                store = IndicationReferenceStore()
+            index = store.load_all()
+        self.index = index
+        self.lexicon = lexicon
+        self.undated_policy = UndatedPolicy(undated_policy)
+        self.use_ontology_neighbours = use_ontology_neighbours
+        self.stats: dict[str, int] = {}
+
+    # -- lookup ------------------------------------------------------------
+
+    def _neighbours(self, disease_id: str) -> list[tuple[str, str]]:
+        """(disease_id, relation) pairs to try, nearest first."""
+        out = [(disease_id, "exact")]
+        if not (self.use_ontology_neighbours and self.lexicon is not None):
+            return out
+        entity = self.lexicon.by_id.get(disease_id)
+        if entity is None:
+            return out
+        for parent in self.lexicon.parents_of(entity):
+            out.append((parent.id, f"parent {parent.name}"))
+        for child in self.lexicon.children_of(entity):
+            out.append((child.id, f"child {child.name}"))
+        return out
+
+    def check(self, candidate: Candidate, as_of: datetime | None) -> KnownVerdict:
+        # The policy is whatever the caller chose at construction time. It is not
+        # adjusted here: a filter that quietly changed its own rules depending on
+        # its argument would not be the deterministic component this needs to be.
+        policy = self.undated_policy
+        cutoff_year = (as_of or datetime.now(timezone.utc)).year
+
+        for disease_id, relation in self._neighbours(candidate.disease.id):
+            rows = self.index.get((candidate.drug.id, disease_id), [])
+            for row in sorted(rows, key=lambda r: -(r.max_phase or 0)):
+                verdict = self._verdict_for(row, relation, policy, cutoff_year, as_of)
+                if verdict is not None:
+                    self.stats[row.source] = self.stats.get(row.source, 0) + 1
+                    return verdict
+        return KnownVerdict(False, self.name)
+
+    def _verdict_for(self, row, relation, policy, cutoff_year, as_of):
+        via = "" if relation == "exact" else f" via {relation}"
+        provenance = (
+            f"{row.source} {row.relationship_type}"
+            f"{f' [{row.source_drug_id}/{row.source_disease_id}]' if row.source_drug_id else ''}"
+            f"{via}"
+        )
+        if row.known_since is not None:
+            if row.known_since <= cutoff_year:
+                return KnownVerdict(
+                    True, self.name,
+                    f"{provenance}, known since {row.known_since}",
+                    row.known_since,
+                )
+            return None                      # dated, but not yet known at the cutoff
+
+        if policy is UndatedPolicy.DATED_ONLY:
+            return None
+        if policy is UndatedPolicy.APPROVED_ONLY:
+            if row.relationship_type != "approved_indication":
+                return None
+        return KnownVerdict(
+            True, self.name, f"{provenance}, undated ({policy.value})", None
+        )
+
+    def with_policy(self, policy: UndatedPolicy) -> "ReferenceIndications":
+        """The same loaded index under a different policy, sharing no state.
+
+        Used by the backtest to measure the same run under more than one
+        assumption without paying to load the reference again.
+        """
+        return ReferenceIndications(
+            index=self.index,
+            lexicon=self.lexicon,
+            undated_policy=policy,
+            use_ontology_neighbours=self.use_ontology_neighbours,
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -198,10 +348,17 @@ class FdaLabelIndications:
 
 @dataclass
 class KnownFilter:
-    """Runs the providers in order and reports which one fired."""
+    """Runs the providers in order and reports which one fired.
+
+    `counts` is per provider and `reasons` keeps one worked example per
+    provider, so a run can always answer "what suppressed this pair, and on
+    whose authority" without re-running anything.
+    """
 
     providers: list[KnownProvider] = field(default_factory=list)
     counts: dict[str, int] = field(default_factory=dict)
+    reasons: dict[str, str] = field(default_factory=dict)
+    checked: int = 0
 
     def usable(self, as_of: datetime | None) -> list[KnownProvider]:
         if as_of is None:
@@ -209,9 +366,31 @@ class KnownFilter:
         return [p for p in self.providers if p.supports_as_of]
 
     def check(self, candidate: Candidate, as_of: datetime | None = None) -> KnownVerdict:
+        self.checked += 1
         for provider in self.usable(as_of):
             verdict = provider.check(candidate, as_of)
             if verdict.known:
                 self.counts[provider.name] = self.counts.get(provider.name, 0) + 1
+                self.reasons.setdefault(
+                    provider.name,
+                    f"{candidate.drug.name} -> {candidate.disease.name}: {verdict.detail}",
+                )
                 return verdict
         return KnownVerdict(False)
+
+    def metrics(self) -> dict:
+        """Suppression accounting, for the run report and the backtest."""
+        detail: dict[str, int] = {}
+        for provider in self.providers:
+            stats = getattr(provider, "stats", None)
+            if isinstance(stats, dict):
+                for source, count in stats.items():
+                    detail[f"{provider.name}:{source}"] = count
+        return {
+            "candidates_checked": self.checked,
+            "suppressed_total": sum(self.counts.values()),
+            "by_provider": dict(self.counts),
+            "by_reference_source": detail,
+            "examples": dict(self.reasons),
+            "providers_active": [p.name for p in self.providers],
+        }

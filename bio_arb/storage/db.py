@@ -1,9 +1,10 @@
 """Scientific state, persisted.
 
-SQLite rather than Postgres: the brief's build order puts the detector and its
-proof ahead of infrastructure, and every query this system makes is a lookup or
-a small ranked scan. The access is funnelled through this one module, so moving
-to Postgres later means rewriting `Store`, not the pipeline.
+Run state (runs, evidence, signals, feedback) lives in SQLite: every query it
+serves is a lookup or a small ranked scan, and all access is funnelled through
+this one module, so moving it to PostgreSQL means rewriting `Store` and nothing
+else. The indication reference is separate and already dual-backend - see
+storage/reference_db.py, which speaks PostgreSQL when a DSN is configured.
 
 The schema keeps three things a demo has to be able to show:
   * the run and its funnel, so the denominator is stored alongside the results
@@ -30,7 +31,8 @@ CREATE TABLE IF NOT EXISTS runs (
     created_at  TEXT NOT NULL,
     funnel      TEXT NOT NULL,
     settings    TEXT NOT NULL,
-    notes       TEXT NOT NULL DEFAULT ''
+    notes       TEXT NOT NULL DEFAULT '',
+    metrics     TEXT NOT NULL DEFAULT '{}'
 );
 
 CREATE TABLE IF NOT EXISTS evidence (
@@ -90,7 +92,18 @@ class Store:
         self.conn = sqlite3.connect(self.path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        self._migrate()
         self.conn.commit()
+
+    def _migrate(self) -> None:
+        """Additive migrations for databases created by an earlier version."""
+        existing = {
+            row["name"] for row in self.conn.execute("PRAGMA table_info(runs)")
+        }
+        if "metrics" not in existing:
+            self.conn.execute(
+                "ALTER TABLE runs ADD COLUMN metrics TEXT NOT NULL DEFAULT '{}'"
+            )
 
     # ---------------------------------------------------------------- write --
 
@@ -98,8 +111,8 @@ class Store:
         run_id = str(uuid.uuid4())
         cur = self.conn.cursor()
         cur.execute(
-            "INSERT INTO runs (run_id, as_of, created_at, funnel, settings, notes)"
-            " VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO runs (run_id, as_of, created_at, funnel, settings, notes,"
+            " metrics) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 run_id,
                 result.as_of.isoformat(),
@@ -107,6 +120,7 @@ class Store:
                 json.dumps(result.funnel.to_json()),
                 json.dumps(result.settings_snapshot),
                 json.dumps(result.notes),
+                json.dumps(getattr(result, "suppression_metrics", {})),
             ),
         )
         for ev in evidence:
@@ -184,6 +198,7 @@ class Store:
             "created_at": row["created_at"],
             "funnel": json.loads(row["funnel"]),
             "notes": json.loads(row["notes"]),
+            "metrics": json.loads(row["metrics"] or "{}"),
         }
 
     def signals(
