@@ -1,0 +1,22 @@
+[drugs] building ...
+  RxNorm ingredients fetched: 14663
+  ingredients kept after junk filter: 12329
+  brand names to resolve: 4919
+    resolved 500/4919 brands
+    resolved 1000/4919 brands
+    resolved 1500/4919 brands
+    resolved 2000/4919 brands
+    resolved 2500/4919 brands
+    resolved 3000/4919 brands
+    resolved 3500/4919 brands
+    resolved 4000/4919 brands
+    resolved 4500/4919 brands
+  brand synonyms attached: 4729
+[drugs] wrote C:\Users\shrey\OneDrive\Desktop\aggregator\data\reference\drugs.json :: {'entries': 12329, 'brand_synonyms': 4729} (1.2 MB, 214s)
+[diseases] building ...
+  downloading MONDO ...
+  MONDO downloaded: 53.1 MB
+[diseases] wrote C:\Users\shrey\OneDrive\Desktop\aggregator\data\reference\diseases.json :: {'entries': 32102} (5.9 MB, 142s)
+[genes] building ...
+  downloading HGNC ...
+[genes] wrote C:\Users\shrey\OneDrive\Desktop\aggregator\data\reference\genes.json :: {'entries': 45040} (6.1 MB, 15s)

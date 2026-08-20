@@ -1,0 +1,1 @@
+{"version": "6.9", "hitCount": 0, "request": {"queryString": "(TITLE_ABS:\"mosaic vs complete\") AND (FIRST_PDATE:[1900-01-01 TO 1999-12-31])", "resultType": "lite", "cursorMark": "*", "pageSize": 1, "sort": "", "synonym": false}, "resultList": {"result": []}}

@@ -1,0 +1,1 @@
+{"version": "6.9", "hitCount": 114, "request": {"queryString": "(TITLE_ABS:\"warfarin\") AND (SRC:PAT) AND (FIRST_PDATE:[1900-01-01 TO 2005-06-01])", "resultType": "core", "cursorMark": "AoJgKDE3Mjk4NTM3", "pageSize": 6, "sort": "P_PDATE_D desc", "synonym": false}, "resultList": {"result": []}}

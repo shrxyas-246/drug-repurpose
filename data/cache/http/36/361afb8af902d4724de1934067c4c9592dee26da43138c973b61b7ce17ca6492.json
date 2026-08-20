@@ -1,0 +1,1 @@
+{"version": "6.9", "hitCount": 0, "request": {"queryString": "(TITLE_ABS:\"levothyroxine\") AND (TITLE_ABS:\"thyroid gland carcinoma\") AND (NOT SRC:PPR AND NOT SRC:PAT) AND (FIRST_PDATE:[1900-01-01 TO 1999-12-31])", "resultType": "core", "cursorMark": "%2A", "pageSize": 60, "sort": "P_PDATE_D desc", "synonym": false}, "resultList": {"result": []}}

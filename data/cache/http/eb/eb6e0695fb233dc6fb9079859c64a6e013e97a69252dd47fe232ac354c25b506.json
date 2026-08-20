@@ -1,0 +1,1 @@
+{"version": "6.9", "hitCount": 0, "request": {"queryString": "(TITLE_ABS:\"omeprazole\") AND (TITLE_ABS:\"stomach disorder\") AND (SRC:PPR) AND (FIRST_PDATE:[1900-01-01 TO 1998-12-31])", "resultType": "core", "cursorMark": "%2A", "pageSize": 60, "sort": "P_PDATE_D desc", "synonym": false}, "resultList": {"result": []}}

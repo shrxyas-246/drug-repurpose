@@ -1,0 +1,1 @@
+{"version": "6.9", "hitCount": 0, "request": {"queryString": "(TITLE_ABS:\"nitric oxide\") AND (TITLE_ABS:\"lung disorder\") AND (FIRST_PDATE:[1900-01-01 TO 2005-06-01])", "resultType": "lite", "cursorMark": "*", "pageSize": 1, "sort": "", "synonym": false}, "resultList": {"result": []}}

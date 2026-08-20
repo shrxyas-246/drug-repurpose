@@ -1,0 +1,18 @@
+lexicon: {'drugs_skipped_generic': 61, 'drugs': 12268, 'diseases_skipped_generic': 151, 'diseases': 31951, 'genes_skipped_generic': 53, 'genes': 44987, 'index_keys': 196855}
+ingested 300 documents :: {'europepmc:literature': 150, 'europepmc:preprint': 0, 'europepmc:patent': 147, 'clinicaltrials': 3}
+
+Run as of 2003-12-31
+  evidence ingested          : 614
+  evidence with >=1 entity   : 613
+  candidate pairs evaluated  : 1825
+  after known-relationship   : 1823  (-2)
+  after 2-source-type gate   : 142  (-420)
+  after enrichment filter    : 37  (-105)
+  after score threshold      : 0  (-37)
+  SURFACED                   : 0
+  known-filter providers     : {'curated': 2}
+  notes: focused pass examined 30 pair(s) and added 314 document(s); 1261 pair(s) below min_cooccurrence=2 were not tested
+
+Top 0 surfaced signals:
+
+persisted to C:\Users\shrey\OneDrive\Desktop\aggregator\data\state.db

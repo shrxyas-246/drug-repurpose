@@ -1,0 +1,127 @@
+# Curated known drug-indication pairs, with the year the indication became
+# publicly recognised (normally the year of first major regulatory approval,
+# usually FDA; a few are the year of first widespread clinical recognition).
+#
+# PROVENANCE AND LIMITS - read before quoting any number derived from this file:
+#   * Hand-compiled from public regulatory approval records. It is a SEED table,
+#     not an authoritative registry, and it is deliberately small.
+#   * Years are approximate and some may be off by a year or two. They are used
+#     as a cutoff comparison ("was this known by year Y"), so an error of one or
+#     two years only matters for pairs whose backtest cutoff sits on that edge.
+#   * Verify any pair that materially affects a reported result. The backtest
+#     report prints which provider suppressed which pair precisely so that this
+#     is auditable.
+#   * Disease names must match a MONDO label or exact synonym, and drug names
+#     an RxNorm ingredient, or the row silently does nothing. Rows whose
+#     indication is not a disease concept (anaesthesia, undifferentiated
+#     pain) were removed rather than left dead in the file.
+#   * known_since = 0 means "known, year not recorded" -> treated as always known.
+#
+# The primary purpose of the second half of this table is honesty about the
+# repurposing cases themselves: the backtest MUST know that thalidomide ->
+# multiple myeloma became known in 2006, so that a run frozen in 1998 does not
+# suppress it, and a run frozen in 2010 correctly does.
+#
+drug	disease	known_since	note
+sildenafil	erectile dysfunction	1998	FDA approval
+sildenafil	pulmonary arterial hypertension	2005	Revatio, the repurposing case
+thalidomide	multiple myeloma	2006	FDA approval, the repurposing case
+minoxidil	hypertensive disorder	1979	oral formulation
+minoxidil	androgenetic alopecia	1988	topical, the repurposing case
+dimethyl fumarate	psoriasis	1994	approved in Germany
+dimethyl fumarate	multiple sclerosis	2013	FDA approval, the repurposing case
+rituximab	non-Hodgkin lymphoma	1997	FDA approval
+rituximab	rheumatoid arthritis	2006	FDA approval, the repurposing case
+semaglutide	type 2 diabetes mellitus	2017	FDA approval
+semaglutide	obesity	2021	Wegovy, the repurposing case
+metformin	type 2 diabetes mellitus	1995	US approval; in use in Europe from 1957
+raloxifene	osteoporosis	1997	FDA approval
+raloxifene	breast cancer	2007	risk reduction indication
+finasteride	benign prostatic hyperplasia	1992	FDA approval
+finasteride	androgenetic alopecia	1997	FDA approval
+bupropion	major depressive disorder	1985	FDA approval
+bupropion	tobacco addiction, susceptibility to	1997	Zyban, smoking cessation
+gabapentin	epilepsy	1993	FDA approval
+gabapentin	postherpetic neuralgia	2002	FDA approval
+topiramate	epilepsy	1996	FDA approval
+topiramate	migraine	2004	prophylaxis indication
+naltrexone	opioid dependence	1984	FDA approval
+naltrexone	alcohol dependence	1994	FDA approval
+sirolimus	transplant rejection	1999	FDA approval
+lenalidomide	myelodysplastic syndrome	2005	FDA approval
+lenalidomide	multiple myeloma	2006	FDA approval
+propranolol	hypertensive disorder	1967	FDA approval
+propranolol	hemangioma	2014	Hemangeol, the repurposing case
+spironolactone	hypertensive disorder	1960	FDA approval
+spironolactone	heart failure	1999	RALES trial recognition
+amantadine	influenza	1966	FDA approval
+amantadine	Parkinson disease	1973	the repurposing case
+riluzole	amyotrophic lateral sclerosis	1995	FDA approval
+zidovudine	HIV infection	1987	FDA approval
+fingolimod	multiple sclerosis	2010	FDA approval
+teriflunomide	multiple sclerosis	2012	FDA approval
+tofacitinib	rheumatoid arthritis	2012	FDA approval
+tocilizumab	rheumatoid arthritis	2010	FDA approval
+tocilizumab	COVID-19	2021	EUA, the repurposing case
+baricitinib	rheumatoid arthritis	2018	FDA approval
+baricitinib	COVID-19	2020	EUA, the repurposing case
+dexamethasone	COVID-19	2020	RECOVERY trial recognition
+remdesivir	COVID-19	2020	FDA approval
+dapagliflozin	type 2 diabetes mellitus	2014	FDA approval
+dapagliflozin	heart failure	2020	FDA approval, the repurposing case
+dapagliflozin	chronic kidney disease	2021	FDA approval
+empagliflozin	type 2 diabetes mellitus	2014	FDA approval
+empagliflozin	heart failure	2021	FDA approval
+colchicine	gout	1961	long-established use
+colchicine	pericarditis	2013	guideline recognition
+hydroxychloroquine	malaria	1955	FDA approval
+hydroxychloroquine	systemic lupus erythematosus	1955	FDA approval
+hydroxychloroquine	rheumatoid arthritis	1957	FDA approval
+methotrexate	rheumatoid arthritis	1988	FDA approval
+azathioprine	transplant rejection	1968	FDA approval
+clozapine	schizophrenia	1989	FDA approval
+lithium	bipolar disorder	1970	FDA approval
+valproate	epilepsy	1978	FDA approval
+valproate	bipolar disorder	1995	FDA approval
+valproate	migraine	1996	prophylaxis indication
+carbamazepine	epilepsy	1968	FDA approval
+carbamazepine	trigeminal neuralgia	1968	FDA approval
+duloxetine	major depressive disorder	2004	FDA approval
+duloxetine	diabetic neuropathy	2004	FDA approval
+pregabalin	epilepsy	2004	FDA approval
+pregabalin	fibromyalgia	2007	FDA approval
+varenicline	tobacco addiction, susceptibility to	2006	FDA approval
+celecoxib	rheumatoid arthritis	1998	FDA approval
+celecoxib	osteoarthritis	1998	FDA approval
+botulinum toxin type A	blepharospasm	1989	FDA approval
+botulinum toxin type A	migraine	2010	chronic migraine indication
+sacubitril	heart failure	2015	FDA approval
+edaravone	amyotrophic lateral sclerosis	2017	FDA approval
+aspirin	myocardial infarction	1985	secondary prevention indication
+warfarin	thrombosis	1954	FDA approval
+atorvastatin	familial hypercholesterolemia	1996	FDA approval
+omeprazole	peptic ulcer disease	1989	FDA approval
+omeprazole	gastroesophageal reflux disease	1989	FDA approval
+omeprazole	duodenal ulcer	1989	FDA approval
+omeprazole	gastric ulcer	1990	FDA approval
+omeprazole	Zollinger-Ellison syndrome	1989	FDA approval
+lansoprazole	peptic ulcer disease	1995	FDA approval
+lansoprazole	gastroesophageal reflux disease	1995	FDA approval
+atorvastatin	hyperlipidemia	1996	FDA approval
+atorvastatin	coronary artery disease	2004	risk reduction indication
+ibuprofen	osteoarthritis	1974	FDA approval
+ibuprofen	rheumatoid arthritis	1974	FDA approval
+ibuprofen	patent ductus arteriosus	2006	FDA approval
+furosemide	heart failure	1966	FDA approval
+furosemide	hypertensive disorder	1966	FDA approval
+levothyroxine	hypothyroidism	1955	long-established use
+levothyroxine	goiter	1955	long-established use
+amoxicillin	otitis media	1974	FDA approval
+amoxicillin	pneumonia	1974	FDA approval
+amoxicillin	urinary tract infection	1974	FDA approval
+ciprofloxacin	urinary tract infection	1987	FDA approval
+ciprofloxacin	pneumonia	1987	FDA approval
+warfarin	atrial fibrillation	1954	long-established use
+warfarin	pulmonary embolism	1954	FDA approval
+heparin	pulmonary embolism	1939	long-established use
+sildenafil	pulmonary hypertension	2005	parent term of the PAH indication

@@ -1,0 +1,1 @@
+{"version": "6.9", "hitCount": 0, "request": {"queryString": "(TITLE_ABS:\"amoxicillin\") AND (TITLE_ABS:\"disease by developmental or physiological process\") AND (FIRST_PDATE:[1900-01-01 TO 2004-12-31])", "resultType": "lite", "cursorMark": "*", "pageSize": 1, "sort": "", "synonym": false}, "resultList": {"result": []}}
