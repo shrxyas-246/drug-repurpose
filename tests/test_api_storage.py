@@ -59,8 +59,9 @@ class TestStore:
 
     def test_suppressed_signals_are_kept_for_audit(self, run_and_store):
         store, result, _ = run_and_store
-        stored_all = store.signals(status=None, limit=500)
+        stored_all, total = store.signals(status=None, limit=500)
         assert len(stored_all) == len(result.all_signals)
+        assert total == len(result.all_signals)
 
     def test_evidence_and_timeline_are_ordered_by_date(self, run_and_store):
         store, result, _ = run_and_store

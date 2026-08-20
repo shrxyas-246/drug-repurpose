@@ -75,25 +75,66 @@ def health() -> dict[str, Any]:
 @app.get("/signals")
 def list_signals(
     status: str | None = Query("surfaced", description="surfaced | suppressed_* | all"),
-    limit: int = Query(50, le=500),
-    offset: int = 0,
+    limit: int = Query(50, ge=1, le=500, description="page size"),
+    offset: int = Query(0, ge=0),
+    q: str | None = Query(None, description="substring match on drug or disease"),
+    source_type: list[str] | None = Query(
+        None, description="repeatable; a signal must carry every one given"
+    ),
+    min_score: float | None = Query(None, ge=0, le=100),
+    max_score: float | None = Query(None, ge=0, le=100),
+    min_enrichment: float | None = Query(None, ge=0),
+    since: str | None = Query(None, description="ISO date; filters last_updated_at"),
+    until: str | None = Query(None, description="ISO date; filters last_updated_at"),
+    sort: str = Query("score", description="score | score_asc | recent | oldest | first_seen"),
 ) -> dict[str, Any]:
+    """One page of signals, with the total for the *same* filters.
+
+    `total` is what makes pagination possible at all: without it the client
+    cannot know whether another page exists, which is why the UI previously
+    appeared to hold only the first 50 rows.
+    """
     store: Store = state.store
     run = store.latest_run()
-    signals = store.signals(
-        status=None if status == "all" else status, limit=limit, offset=offset
+    signals, total = store.signals(
+        status=None if status == "all" else status,
+        limit=limit,
+        offset=offset,
+        query=q,
+        source_types=source_type,
+        min_score=min_score,
+        max_score=max_score,
+        min_enrichment=min_enrichment,
+        since=since,
+        until=until,
+        sort=sort,
     )
     return {
         "run": run,
         # the denominator travels with the results, always
         "funnel": run["funnel"] if run else None,
         "count": len(signals),
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "has_more": offset + len(signals) < total,
         "signals": signals,
         "disclaimer": (
             "Scores are triage signals for expert review, not probabilities "
             "and not medical advice."
         ),
     }
+
+
+@app.get("/signals/facets")
+def signal_facets() -> dict[str, Any]:
+    """Filter options for the current run, derived from the stored data.
+
+    Declared before /signals/{signal_id} so the literal path wins the match.
+    The filter UI is built from this, so it cannot offer a filter the backend
+    is unable to honour.
+    """
+    return state.store.signal_facets()
 
 
 @app.get("/signals/{signal_id}")

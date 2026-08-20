@@ -161,7 +161,8 @@ class ServiceState:
         )
 
         before = {
-            s["signal_id"]: s["score"] for s in self.store.signals(status="surfaced", limit=500)
+            s["signal_id"]: s["score"]
+            for s in self.store.signals(status="surfaced", limit=500)[0]
         }
 
         self.corpus = [e for e in self.corpus if e.evidence_id != evidence.evidence_id]

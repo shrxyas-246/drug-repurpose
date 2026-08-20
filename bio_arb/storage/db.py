@@ -19,7 +19,7 @@ import sqlite3
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Sequence
 
 from ..config import SETTINGS
 from ..models import Evidence, Feedback, Signal
@@ -201,24 +201,158 @@ class Store:
             "metrics": json.loads(row["metrics"] or "{}"),
         }
 
+    # Sort keys the API is allowed to order by. Whitelisted rather than
+    # interpolated, because these go straight into SQL.
+    SORTS = {
+        "score": "score DESC",
+        "score_asc": "score ASC",
+        "recent": "last_updated_at DESC",
+        "oldest": "last_updated_at ASC",
+        "first_seen": "first_seen_at DESC",
+    }
+
+    def _signal_query(
+        self,
+        run_id: str,
+        status: str | None,
+        query: str | None,
+        source_types: Sequence[str] | None,
+        min_score: float | None,
+        max_score: float | None,
+        min_enrichment: float | None,
+        since: str | None,
+        until: str | None,
+    ) -> tuple[str, list[Any]]:
+        """Build the shared WHERE clause for both the page and its total.
+
+        One builder means the count and the rows can never disagree - a
+        mismatch there is what produces phantom pages.
+        """
+        sql = " FROM signals WHERE run_id = ?"
+        params: list[Any] = [run_id]
+
+        if status:
+            sql += " AND status = ?"
+            params.append(status)
+
+        if query:
+            # Drug and disease names are columns, so this stays an index-free
+            # but cheap scan rather than a JSON walk.
+            sql += " AND (LOWER(drug) LIKE ? OR LOWER(disease) LIKE ?)"
+            like = f"%{query.strip().lower()}%"
+            params += [like, like]
+
+        for source in source_types or ():
+            # A signal matches only if it carries every requested source type.
+            sql += (
+                " AND EXISTS (SELECT 1 FROM json_each(signals.payload, '$.source_types')"
+                " WHERE value = ?)"
+            )
+            params.append(source)
+
+        if min_score is not None:
+            sql += " AND score >= ?"
+            params.append(min_score)
+        if max_score is not None:
+            sql += " AND score <= ?"
+            params.append(max_score)
+
+        if min_enrichment is not None:
+            # NULL enrichment means the pair was never tested; excluded when an
+            # enrichment floor is requested rather than treated as zero.
+            sql += (
+                " AND json_extract(signals.payload, '$.enrichment') IS NOT NULL"
+                " AND json_extract(signals.payload, '$.enrichment') >= ?"
+            )
+            params.append(min_enrichment)
+
+        # Time range works on last_updated_at: "when did this signal last move",
+        # which is the question the range control actually asks.
+        if since:
+            sql += " AND last_updated_at >= ?"
+            params.append(since)
+        if until:
+            sql += " AND last_updated_at <= ?"
+            params.append(until)
+
+        return sql, params
+
     def signals(
         self,
         status: str | None = "surfaced",
         limit: int = 50,
         offset: int = 0,
         run_id: str | None = None,
-    ) -> list[dict[str, Any]]:
+        query: str | None = None,
+        source_types: Sequence[str] | None = None,
+        min_score: float | None = None,
+        max_score: float | None = None,
+        min_enrichment: float | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        sort: str = "score",
+    ) -> tuple[list[dict[str, Any]], int]:
+        """One page of signals plus the total matching the same filters."""
         if run_id is None:
             latest = self.latest_run()
             run_id = latest["run_id"] if latest else ""
-        sql = "SELECT payload FROM signals WHERE run_id = ?"
-        params: list[Any] = [run_id]
-        if status:
-            sql += " AND status = ?"
-            params.append(status)
-        sql += " ORDER BY score DESC LIMIT ? OFFSET ?"
-        params += [limit, offset]
-        return [json.loads(r["payload"]) for r in self.conn.execute(sql, params)]
+
+        where, params = self._signal_query(
+            run_id, status, query, source_types, min_score, max_score,
+            min_enrichment, since, until,
+        )
+
+        total = self.conn.execute(f"SELECT COUNT(*){where}", params).fetchone()[0]
+
+        order = self.SORTS.get(sort, self.SORTS["score"])
+        rows = self.conn.execute(
+            f"SELECT payload{where} ORDER BY {order} LIMIT ? OFFSET ?",
+            [*params, limit, offset],
+        )
+        return [json.loads(r["payload"]) for r in rows], total
+
+    def signal_facets(self, run_id: str | None = None) -> dict[str, Any]:
+        """Filter options derived from the data actually present in this run.
+
+        The filter modal is built from this, so it can never offer a filter the
+        backend cannot honour.
+        """
+        if run_id is None:
+            latest = self.latest_run()
+            run_id = latest["run_id"] if latest else ""
+
+        statuses = {
+            r["status"]: r["n"]
+            for r in self.conn.execute(
+                "SELECT status, COUNT(*) AS n FROM signals WHERE run_id = ?"
+                " GROUP BY status ORDER BY n DESC",
+                (run_id,),
+            )
+        }
+        sources = {
+            r["value"]: r["n"]
+            for r in self.conn.execute(
+                "SELECT value, COUNT(*) AS n FROM signals,"
+                " json_each(signals.payload, '$.source_types')"
+                " WHERE run_id = ? GROUP BY value ORDER BY n DESC",
+                (run_id,),
+            )
+        }
+        bounds = self.conn.execute(
+            "SELECT MIN(score), MAX(score), MIN(last_updated_at), MAX(last_updated_at)"
+            " FROM signals WHERE run_id = ?",
+            (run_id,),
+        ).fetchone()
+        return {
+            "run_id": run_id,
+            "statuses": statuses,
+            "source_types": sources,
+            "score_min": bounds[0] if bounds and bounds[0] is not None else 0,
+            "score_max": bounds[1] if bounds and bounds[1] is not None else 100,
+            "updated_min": bounds[2] if bounds else None,
+            "updated_max": bounds[3] if bounds else None,
+            "total": sum(statuses.values()),
+        }
 
     def signal(self, signal_id: str) -> dict[str, Any] | None:
         row = self.conn.execute(
