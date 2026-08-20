@@ -21,7 +21,11 @@ export function SignalDetailPage() {
   const { signal, evidence, timeline, graph, feedback, loading, error, reload } =
     useSignal(id);
   const { events } = useWebSocket();
-  const [activeEvidenceId, setActiveEvidenceId] = useState<string | null>(null);
+  // Two-level selection: a hover previews, a click pins. `shown` is what the
+  // inspector displays, and a pin always wins so the pointer can leave.
+  const [hoveredEvidenceId, setHoveredEvidenceId] = useState<string | null>(null);
+  const [pinnedEvidenceId, setPinnedEvidenceId] = useState<string | null>(null);
+  const activeEvidenceId = pinnedEvidenceId ?? hoveredEvidenceId;
   const [previousScore, setPreviousScore] = useState<number | null>(null);
 
   // When the backend reports this signal moving, remember the old value so the
@@ -49,6 +53,16 @@ export function SignalDetailPage() {
     () => evidence.find((item) => item.id === activeEvidenceId) ?? null,
     [evidence, activeEvidenceId],
   );
+
+  // Escape releases a pin, which is the shortcut people reach for first.
+  useEffect(() => {
+    if (!pinnedEvidenceId) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPinnedEvidenceId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pinnedEvidenceId]);
 
   if (loading) {
     return (
@@ -167,7 +181,7 @@ export function SignalDetailPage() {
             <EvidenceGraphPlaceholder
               graph={graph}
               activeEvidenceId={activeEvidenceId}
-              onSelectEvidence={setActiveEvidenceId}
+              onSelectEvidence={setPinnedEvidenceId}
             />
           </div>
         </section>
@@ -183,7 +197,9 @@ export function SignalDetailPage() {
                 <EvidenceTimeline
                   timeline={timeline}
                   activeEvidenceId={activeEvidenceId}
-                  onHover={setActiveEvidenceId}
+                  pinnedEvidenceId={pinnedEvidenceId}
+                  onHover={setHoveredEvidenceId}
+                  onPin={setPinnedEvidenceId}
                   surfaced={!suppressed}
                 />
               </div>
@@ -191,7 +207,11 @@ export function SignalDetailPage() {
             <div>
               <SectionLabel index="04">Evidence inspector</SectionLabel>
               <div style={{ marginTop: "var(--space-5)" }}>
-                <EvidenceDetails evidence={activeEvidence} />
+                <EvidenceDetails
+                  evidence={activeEvidence}
+                  pinned={pinnedEvidenceId !== null}
+                  onClear={() => setPinnedEvidenceId(null)}
+                />
               </div>
             </div>
           </div>
@@ -213,7 +233,7 @@ export function SignalDetailPage() {
                 key={item.id}
                 evidence={item}
                 active={item.id === activeEvidenceId}
-                onSelect={setActiveEvidenceId}
+                onSelect={setHoveredEvidenceId}
               />
             ))}
           </div>

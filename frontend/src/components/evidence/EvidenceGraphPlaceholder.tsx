@@ -44,8 +44,13 @@ function radiusFor(kind: string): number {
  * actually found in their shared evidence, and the documents that mention
  * them. It is not a particle field.
  *
+ * Labels are revealed on interaction rather than drawn permanently. Drawn
+ * permanently they overlapped each other badly enough to bury the structure
+ * they were meant to explain; hovering a node names it, and hovering an edge
+ * names both of its endpoints so the relationship reads without clicking.
+ *
  * `three/EvidenceScene.tsx` replaces this component without any other page
- * changes — same props, same container.
+ * changes - same props, same container.
  */
 export function EvidenceGraphPlaceholder({
   graph,
@@ -53,7 +58,8 @@ export function EvidenceGraphPlaceholder({
   onSelectEvidence,
   loading = false,
 }: EvidenceGraphProps) {
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  const [hoveredEdge, setHoveredEdge] = useState<number | null>(null);
 
   const nodeById = useMemo(() => {
     const map = new Map<string, GraphNode>();
@@ -92,11 +98,33 @@ export function EvidenceGraphPlaceholder({
     );
   }
 
-  const activeNodeId =
-    hovered ??
-    (activeEvidenceId
-      ? graph.nodes.find((n) => n.evidenceId === activeEvidenceId)?.id ?? null
-      : null);
+  // A node pinned from elsewhere (the timeline or the evidence list) stays
+  // named, so cross-highlighting still explains itself without a hover.
+  const pinnedNodeId = activeEvidenceId
+    ? (graph.nodes.find((n) => n.evidenceId === activeEvidenceId)?.id ?? null)
+    : null;
+
+  const hoveredEdgeEnds =
+    hoveredEdge !== null
+      ? [graph.edges[hoveredEdge]?.from, graph.edges[hoveredEdge]?.to]
+      : [];
+
+  /** Which nodes should currently show their name. */
+  const labelled = new Set<string>(
+    [hoveredNode, pinnedNodeId, ...hoveredEdgeEnds].filter(Boolean) as string[],
+  );
+
+  const relationLabel =
+    hoveredEdge !== null
+      ? (() => {
+          const edge = graph.edges[hoveredEdge];
+          const from = nodeById.get(edge.from);
+          const to = nodeById.get(edge.to);
+          if (!from || !to) return "";
+          const verb = edge.kind === "mentions" ? "mentions" : "linked to";
+          return `${from.label} — ${verb} — ${to.label}`;
+        })()
+      : "";
 
   return (
     <section
@@ -105,7 +133,10 @@ export function EvidenceGraphPlaceholder({
     >
       <div className="evidence-visualization__header">
         <span className="mono">Evidence network</span>
-        <span className="mono">{graph.nodes.length} nodes</span>
+        {/* The header doubles as the relation readout on edge hover. */}
+        <span className="mono">
+          {relationLabel || `${graph.nodes.length} nodes`}
+        </span>
       </div>
 
       <svg
@@ -113,31 +144,52 @@ export function EvidenceGraphPlaceholder({
         viewBox="0 0 100 100"
         preserveAspectRatio="xMidYMid meet"
         role="img"
+        onMouseLeave={() => {
+          setHoveredNode(null);
+          setHoveredEdge(null);
+        }}
       >
         {graph.edges.map((edge, index) => {
           const from = nodeById.get(edge.from);
           const to = nodeById.get(edge.to);
           if (!from || !to) return null;
           const isActive =
-            activeNodeId === edge.from || activeNodeId === edge.to;
+            hoveredEdge === index ||
+            labelled.has(edge.from) ||
+            labelled.has(edge.to);
           return (
-            <line
-              key={`${edge.from}-${edge.to}-${index}`}
-              className={`evidence-graph__edge evidence-graph__edge--draw${
-                isActive ? " evidence-graph__edge--active" : ""
-              }`}
-              x1={from.x}
-              y1={from.y}
-              x2={to.x}
-              y2={to.y}
-              style={{ animationDelay: `${index * 70}ms` }}
-              strokeDasharray={edge.kind === "mentions" ? "2 2" : undefined}
-            />
+            <g key={`${edge.from}-${edge.to}-${index}`}>
+              <line
+                className={`evidence-graph__edge evidence-graph__edge--draw${
+                  isActive ? " evidence-graph__edge--active" : ""
+                }`}
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                style={{ animationDelay: `${index * 70}ms` }}
+                strokeDasharray={edge.kind === "mentions" ? "2 2" : undefined}
+              />
+              {/* invisible, wider line so the edge is actually hoverable */}
+              <line
+                className="evidence-graph__edge-hit"
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                onMouseEnter={() => setHoveredEdge(index)}
+                onMouseLeave={() => setHoveredEdge(null)}
+              >
+                <title>{`${from.label} — ${
+                  edge.kind === "mentions" ? "mentions" : "linked to"
+                } — ${to.label}`}</title>
+              </line>
+            </g>
           );
         })}
 
         {graph.nodes.map((node) => {
-          const isActive = activeNodeId === node.id;
+          const isActive = labelled.has(node.id);
           const color = NODE_COLOR[node.kind] ?? "var(--color-node-evidence)";
           return (
             <g
@@ -146,10 +198,12 @@ export function EvidenceGraphPlaceholder({
                 isActive ? " evidence-graph__node--active" : ""
               }`}
               onMouseEnter={() => {
-                setHovered(node.id);
+                setHoveredNode(node.id);
                 if (node.evidenceId) onSelectEvidence?.(node.evidenceId);
               }}
-              onMouseLeave={() => setHovered(null)}
+              onMouseLeave={() => setHoveredNode(null)}
+              onFocus={() => setHoveredNode(node.id)}
+              onBlur={() => setHoveredNode(null)}
               onClick={() => onSelectEvidence?.(node.evidenceId ?? null)}
               tabIndex={0}
               role="button"
@@ -170,13 +224,15 @@ export function EvidenceGraphPlaceholder({
                 opacity={isActive ? 1 : 0.85}
               />
               <text
-                className="evidence-graph__node-label"
+                className={`evidence-graph__node-label${
+                  isActive ? " evidence-graph__node-label--visible" : ""
+                }`}
                 x={node.x}
-                y={node.y - radiusFor(node.kind) - 2}
+                y={node.y - radiusFor(node.kind) - 1.6}
                 textAnchor="middle"
               >
-                {node.label.length > 22
-                  ? `${node.label.slice(0, 21)}…`
+                {node.label.length > 26
+                  ? `${node.label.slice(0, 25)}…`
                   : node.label}
               </text>
             </g>
@@ -197,9 +253,7 @@ export function EvidenceGraphPlaceholder({
       </div>
 
       <div className="evidence-graph__placeholder-note">
-        <span className="mono">
-          2D network · WebGL scene reserved in /src/three
-        </span>
+        <span className="mono">Hover a node or edge to name it</span>
       </div>
     </section>
   );

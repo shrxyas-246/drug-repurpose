@@ -25,15 +25,22 @@ function Field({ label, value }: FieldProps) {
 
 interface EvidenceDetailsProps {
   evidence: Evidence | null;
+  /** True when the record is pinned rather than merely previewed. */
+  pinned?: boolean;
+  onClear?: () => void;
 }
 
-export function EvidenceDetails({ evidence }: EvidenceDetailsProps) {
+export function EvidenceDetails({
+  evidence,
+  pinned = false,
+  onClear,
+}: EvidenceDetailsProps) {
   if (!evidence) {
     return (
       <div className="evidence-inspector">
         <span className="mono">Evidence inspector</span>
         <p className="evidence-inspector__value evidence-inspector__value--muted">
-          Select a node in the network, or hover an item in the evidence list.
+          Hover a timeline row to preview it, or click one to pin it here.
         </p>
       </div>
     );
@@ -51,6 +58,20 @@ export function EvidenceDetails({ evidence }: EvidenceDetailsProps) {
 
   return (
     <div className="evidence-inspector">
+      <div className="evidence-inspector__head">
+        <span className="mono">
+          {pinned ? "Pinned record" : "Preview"}
+        </span>
+        {pinned && onClear && (
+          <button
+            type="button"
+            className="button button--ghost button--sm"
+            onClick={onClear}
+          >
+            Clear
+          </button>
+        )}
+      </div>
       <Field label="Source type" value={evidence.sourceType} />
       <Field label="External identifier" value={evidence.sourceId} />
       <Field label="Title" value={evidence.title} />

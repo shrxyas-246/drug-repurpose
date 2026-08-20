@@ -15,9 +15,32 @@
   transition: background var(--transition-fast);
 }
 
-.timeline__row:hover,
-.timeline__row--active {
+/* Hover is a preview; selection is a commitment. They are deliberately
+   different weights so a pinned row still reads as pinned while the pointer
+   is somewhere else entirely. */
+.timeline__row:hover {
   background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+.timeline__row--active {
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+
+.timeline__row--pinned {
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-interactive);
+}
+
+.timeline__row {
+  cursor: pointer;
+}
+
+.timeline__pin {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-interactive);
 }
 
 .timeline__date {
@@ -155,6 +178,14 @@
   stroke-width: 1.6;
 }
 
+/* Wide invisible companion line: a 1px stroke is far too thin to hover. */
+.evidence-graph__edge-hit {
+  stroke: transparent;
+  stroke-width: 3.5;
+  fill: none;
+  cursor: pointer;
+}
+
 /* Edges draw themselves in once, representing the relationship appearing. */
 .evidence-graph__edge--draw {
   stroke-dasharray: 240;
@@ -176,13 +207,28 @@
   transition: r var(--transition-fast), opacity var(--transition-fast);
 }
 
+/* Labels are revealed on interaction only - drawn permanently they collided
+   with each other and buried the graph. No background plate: the text sits on
+   the canvas, weighted down rather than boxed in. */
 .evidence-graph__node-label {
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: 3.1px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  fill: var(--color-text-secondary);
+  fill: var(--color-text-primary);
   pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  paint-order: stroke;
+  /* a hairline of background colour separates text from any edge beneath it,
+     which is what a box was previously doing far more heavily */
+  stroke: var(--color-background-deep);
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
+}
+
+.evidence-graph__node-label--visible {
+  opacity: 1;
 }
 
 .evidence-graph__node--active .evidence-graph__node-label {
@@ -241,6 +287,22 @@
 
 .evidence-inspector__field:last-child {
   border-bottom: 0;
+}
+
+.evidence-inspector__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Pinned content must be selectable: reading and copying a record is the
+   whole reason pinning exists. */
+.evidence-inspector,
+.evidence-inspector__value {
+  user-select: text;
 }
 
 .evidence-inspector__value {

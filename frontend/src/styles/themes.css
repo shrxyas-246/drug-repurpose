@@ -43,10 +43,13 @@
   --color-node-disease: #d6a84f;
   --color-node-gene: #8ea2e8;
   --color-node-pathway: #b58ee8;
-  --color-node-evidence: #7f86b3;
+  /* Evidence is deliberately neutral: it was #7f86b3, a near-neighbour of
+     gene blue, and source-literature was literally the same hex as gene.
+     Low chroma keeps documents legible as substrate without competing. */
+  --color-node-evidence: #a9adbd;
 
   /* source types */
-  --color-source-literature: #8ea2e8;
+  --color-source-literature: #a9adbd;
   --color-source-preprint: #b58ee8;
   --color-source-trial: #36ada3;
   --color-source-patent: #d6a84f;
@@ -86,9 +89,9 @@
   --color-node-disease: #9a6f1c;
   --color-node-gene: #3a53a8;
   --color-node-pathway: #6a3fa0;
-  --color-node-evidence: #737a96;
+  --color-node-evidence: #6f7385;
 
-  --color-source-literature: #3a53a8;
+  --color-source-literature: #6f7385;
   --color-source-preprint: #6a3fa0;
   --color-source-trial: #1c7a73;
   --color-source-patent: #9a6f1c;
