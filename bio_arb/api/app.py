@@ -4,12 +4,14 @@ This is the transport layer and nothing else: no scoring, no filtering, no
 science in the handlers. Every number it returns was produced by the pipeline
 and persisted; the API's only jobs are to serve it and to stream events.
 
-The contract is the one in the build brief, plus two additions the brief's own
+The contract is the one in the build brief, plus three additions the brief's own
 rules imply:
 
   GET /funnel        the denominator. Present as a first-class endpoint so a
                      frontend cannot show signals without being able to show
                      what was rejected to produce them.
+  GET /signals/facets the filter directory, derived from stored data, so the UI
+                     cannot offer a filter the backend has no way to honour.
   POST /demo/inject  judge-triggered evidence injection that runs through the
                      *real* pipeline (see demo.py), not a frontend animation.
 """
@@ -25,17 +27,58 @@ from fastapi.middleware.cors import CORSMiddleware
 from ..config import SETTINGS
 from ..events import BUS, EventType
 from ..models import Feedback
-from ..storage.db import Store
+from ..storage.db import ATTRIBUTE_KINDS, SCALAR_FILTERS, Store
 from .service import ServiceState
 
 state = ServiceState()
+
+#: How often the corpus watcher looks for a change written by someone else.
+CORPUS_POLL_SECONDS = 3.0
+
+
+async def _watch_corpus() -> None:
+    """Turn out-of-band database changes into events on the existing bus.
+
+    Runs inside the API process because that is where the store handle lives.
+    A scan started from the CLI, a restored database, or any other writer
+    changes `corpus_version`; without this the socket would stay silent and the
+    frontend would keep serving a dataset that no longer exists.
+    """
+    store: Store = state.store
+    version = store.corpus_version()
+    while True:
+        await asyncio.sleep(CORPUS_POLL_SECONDS)
+        try:
+            changed = await asyncio.to_thread(store.refresh_index)
+            current = store.corpus_version()
+        except Exception:
+            # A transient read failure is not a corpus change, and must never
+            # be reported as one.
+            continue
+        if current and current != version:
+            version = current
+            BUS.emit(
+                EventType.CORPUS_CHANGED,
+                corpus_version=current,
+                last_synced_at=store.last_synced_at(),
+                signals=store.counts().get("signal_current", 0),
+                rebuilt=changed,
+            )
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     state.open()
-    yield
-    state.close()
+    watcher = asyncio.create_task(_watch_corpus())
+    try:
+        yield
+    finally:
+        watcher.cancel()
+        try:
+            await watcher
+        except asyncio.CancelledError:
+            pass
+        state.close()
 
 
 app = FastAPI(
@@ -57,6 +100,31 @@ app.add_middleware(
 )
 
 
+def _parse_pairs(
+    raw: list[str] | None, allowed: dict[str, Any], name: str
+) -> list[tuple[str, Any]]:
+    """Parse repeatable `kind:value` parameters against a whitelist.
+
+    Unknown kinds are rejected rather than ignored: silently dropping a filter
+    returns a result set that does not match what the user asked for, which is
+    exactly the failure mode this endpoint exists to avoid.
+    """
+    out: list[tuple[str, Any]] = []
+    for item in raw or ():
+        kind, sep, value = item.partition(":")
+        if not sep or not value:
+            raise HTTPException(
+                status_code=422, detail=f"{name} must be '<kind>:<value>', got {item!r}"
+            )
+        if kind not in allowed:
+            raise HTTPException(
+                status_code=422,
+                detail=f"unknown {name} kind {kind!r}; allowed: {sorted(allowed)}",
+            )
+        out.append((kind, value))
+    return out
+
+
 # ---------------------------------------------------------------- read side --
 
 @app.get("/health")
@@ -67,6 +135,8 @@ def health() -> dict[str, Any]:
         "database": store.path,
         "counts": store.counts(),
         "latest_run": store.latest_run(),
+        "last_synced_at": store.last_synced_at(),
+        "corpus_version": store.corpus_version(),
         "lexicon_loaded": state.lexicon is not None,
         "events_emitted": BUS.counts,
     }
@@ -74,40 +144,98 @@ def health() -> dict[str, Any]:
 
 @app.get("/signals")
 def list_signals(
-    status: str | None = Query("surfaced", description="surfaced | suppressed_* | all"),
+    status: str | None = Query("all", description="surfaced | suppressed_* | all"),
     limit: int = Query(50, ge=1, le=500, description="page size"),
     offset: int = Query(0, ge=0),
-    q: str | None = Query(None, description="substring match on drug or disease"),
+    q: str | None = Query(None, description="full-text over the pair, its entities and its evidence"),
     source_type: list[str] | None = Query(
         None, description="repeatable; a signal must carry every one given"
+    ),
+    attr: list[str] | None = Query(
+        None,
+        description="repeatable domain filter, '<kind>:<value>' - see /signals/facets",
+    ),
+    min: list[str] | None = Query(
+        None, description="repeatable numeric floor, '<field>:<value>'"
     ),
     min_score: float | None = Query(None, ge=0, le=100),
     max_score: float | None = Query(None, ge=0, le=100),
     min_enrichment: float | None = Query(None, ge=0),
     since: str | None = Query(None, description="ISO date; filters last_updated_at"),
     until: str | None = Query(None, description="ISO date; filters last_updated_at"),
-    sort: str = Query("score", description="score | score_asc | recent | oldest | first_seen"),
+    sort: str = Query("score", description="score | score_asc | recent | oldest | first_seen | evidence | enrichment"),
+    select: str = Query(
+        "auto",
+        description=(
+            "auto (curated while nothing narrows the query, all once something"
+            " does) | curated | all"
+        ),
+    ),
+    target: int = Query(650, ge=50, le=2000, description="curated working-set size"),
 ) -> dict[str, Any]:
-    """One page of signals, with the total for the *same* filters.
+    """One page of the working set, with the total for the *same* filters.
 
-    `total` is what makes pagination possible at all: without it the client
-    cannot know whether another page exists, which is why the UI previously
-    appeared to hold only the first 50 rows.
+    Three things make this more than "the first N rows":
+
+      * it reads the corpus view, not one run. A scan only touches the pairs its
+        watchlist reaches, so scoping the feed to the newest run showed a few
+        hundred rows out of thousands.
+      * `select=curated` assembles the working set from three strata - recent
+        signals above a quality floor, the strongest signals of any age, and the
+        middle of the timeline - and reports the accounting for that choice.
+      * `select=auto`, the default, applies that curation *only while nothing
+        narrows the query*. Curating a search or a filter is what makes it look
+        like a reordering of what was already on screen: the top of the curated
+        browse set and the top of a search are largely the same records, and a
+        broad filter gets cut to the target size instead of returning what it
+        matched. A narrowed query returns all of its matches, ranked.
     """
     store: Store = state.store
+    attributes = _parse_pairs(attr, ATTRIBUTE_KINDS, "attr")
+    scalar_pairs = _parse_pairs(min, SCALAR_FILTERS, "min")
+    scalars: list[tuple[str, float]] = []
+    for field, value in scalar_pairs:
+        try:
+            scalars.append((field, float(value)))
+        except ValueError:
+            raise HTTPException(
+                status_code=422, detail=f"min {field!r} must be numeric, got {value!r}"
+            )
+
+    narrowed = any(
+        (
+            status not in (None, "all"),
+            bool(q and q.strip()),
+            bool(source_type),
+            bool(attributes),
+            bool(scalars),
+            min_score is not None,
+            max_score is not None,
+            min_enrichment is not None,
+            bool(since),
+            bool(until),
+        )
+    )
+    if select == "auto":
+        select = "all" if narrowed else "curated"
+
     run = store.latest_run()
-    signals, total = store.signals(
-        status=None if status == "all" else status,
+    signals, total, curation = store.signal_page(
+        status=None if status in (None, "all") else status,
         limit=limit,
         offset=offset,
         query=q,
         source_types=source_type,
+        attributes=attributes,
+        scalars=scalars,
         min_score=min_score,
         max_score=max_score,
         min_enrichment=min_enrichment,
         since=since,
         until=until,
         sort=sort,
+        select="curated" if select == "curated" else "all",
+        target=target,
     )
     return {
         "run": run,
@@ -119,6 +247,10 @@ def list_signals(
         "offset": offset,
         "has_more": offset + len(signals) < total,
         "signals": signals,
+        "curation": curation,
+        "corpus_total": store.counts().get("signal_current", 0),
+        "last_synced_at": store.last_synced_at(),
+        "corpus_version": store.corpus_version(),
         "disclaimer": (
             "Scores are triage signals for expert review, not probabilities "
             "and not medical advice."
@@ -128,7 +260,7 @@ def list_signals(
 
 @app.get("/signals/facets")
 def signal_facets() -> dict[str, Any]:
-    """Filter options for the current run, derived from the stored data.
+    """Filter options for the current corpus, derived from the stored data.
 
     Declared before /signals/{signal_id} so the literal path wins the match.
     The filter UI is built from this, so it cannot offer a filter the backend

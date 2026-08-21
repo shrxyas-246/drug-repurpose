@@ -28,6 +28,9 @@ class EventType(str, Enum):
     SIGNAL_SUPPRESSED = "SIGNAL_SUPPRESSED"
     FEEDBACK_SUBMITTED = "FEEDBACK_SUBMITTED"
     RUN_COMPLETED = "RUN_COMPLETED"
+    # Emitted when the stored corpus changes underneath the API - including
+    # by a writer in another process, which no pipeline event would cover.
+    CORPUS_CHANGED = "CORPUS_CHANGED"
 
 
 @dataclass

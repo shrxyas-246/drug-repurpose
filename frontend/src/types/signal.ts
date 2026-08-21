@@ -63,6 +63,40 @@ export interface Signal {
   suppressionReason: string;
   evidenceIds: string[];
   breakdown: ScoreBreakdown | null;
+  /** Which curation stratum put this record in the working set, if curated. */
+  stratum: Stratum | "";
+}
+
+/**
+ * How a record earned its place in the default working set.
+ *
+ * The backend selects the set from three strata rather than taking the first N
+ * rows, and labels each record with the one that chose it, so the mix is
+ * visible in the UI instead of being asserted in a comment.
+ */
+export type Stratum =
+  | "recent_quality"
+  | "best_historical"
+  | "mid_period"
+  | "top_up";
+
+export const STRATUM_LABELS: Record<Stratum, string> = {
+  recent_quality: "Recent · high value",
+  best_historical: "Best historical",
+  mid_period: "Mid-period",
+  top_up: "Ranked remainder",
+};
+
+/** The accounting behind a curated working set. */
+export interface Curation {
+  mode: string;
+  /** How many records matched the filters before selection. */
+  matched: number;
+  selected: number;
+  target: number;
+  recentScoreFloor: number;
+  strata: Record<string, number>;
+  explanation: Record<string, string>;
 }
 
 /** The denominator. It travels with every signal list, by design. */
@@ -92,6 +126,14 @@ export interface RunInfo {
 export interface SignalListResponse {
   run: RunInfo | null;
   funnel: Funnel | null;
+  /** Present only in curated mode; null when the query asked for everything. */
+  curation: Curation | null;
+  /** Size of the whole corpus, independent of the current filters. */
+  corpusTotal: number;
+  /** Real timestamp of the last successful corpus change. Never a clock read. */
+  lastSyncedAt: string | null;
+  /** Changes whenever the stored corpus changes; used to detect staleness. */
+  corpusVersion: string;
   count: number;
   /** Total matching the SAME filters - what makes paging possible. */
   total: number;
@@ -102,7 +144,26 @@ export interface SignalListResponse {
   disclaimer: string;
 }
 
-export type SignalSort = "score" | "score_asc" | "recent" | "oldest" | "first_seen";
+export type SignalSort =
+  | "score"
+  | "score_asc"
+  | "recent"
+  | "oldest"
+  | "first_seen"
+  | "evidence"
+  | "enrichment";
+
+/** One applied domain filter: a directory category and one of its values. */
+export interface AttributeFilter {
+  kind: string;
+  value: string;
+}
+
+/** One applied numeric floor: a scalar dimension and its minimum. */
+export interface ScalarFilter {
+  field: string;
+  min: number;
+}
 
 /**
  * Everything that narrows the signal set.
@@ -121,10 +182,16 @@ export interface SignalQuery {
   since: string | null;
   until: string | null;
   sort: SignalSort;
+  /** Deep domain filters, straight from the backend's filter directory. */
+  attrs: AttributeFilter[];
+  /** Numeric floors on score components and evidence counts. */
+  scalars: ScalarFilter[];
 }
 
 export const EMPTY_QUERY: SignalQuery = {
-  status: "surfaced",
+  // The default feed is the whole corpus, curated: statuses are a navigation
+  // dimension in the header, not a hidden default that hides most of the data.
+  status: "all",
   q: "",
   sourceTypes: [],
   minScore: null,
@@ -133,18 +200,85 @@ export const EMPTY_QUERY: SignalQuery = {
   since: null,
   until: null,
   sort: "score",
+  attrs: [],
+  scalars: [],
 };
 
-/** Filter options derived from the run's own data. */
+/** True when anything narrows the corpus. */
+export function isNarrowed(query: SignalQuery): boolean {
+  return (
+    query.status !== "all" ||
+    query.q.trim() !== "" ||
+    query.sourceTypes.length > 0 ||
+    query.attrs.length > 0 ||
+    query.scalars.length > 0 ||
+    query.minScore !== null ||
+    query.maxScore !== null ||
+    query.minEnrichment !== null ||
+    query.since !== null ||
+    query.until !== null
+  );
+}
+
+/**
+ * Which selection mode a query gets, derived rather than chosen.
+ *
+ * Curation exists to make the *browse* view useful: with nothing asked for,
+ * "the 650 that best represent the corpus" beats "the 650 highest scoring".
+ * The moment the user asks for something specific it becomes the wrong answer
+ * - a search that returns a curated subset of its own matches looks exactly
+ * like a reordering of what was already on screen, because the top of the
+ * curated set and the top of the search are largely the same records. A
+ * narrowed query therefore returns everything it matched, ranked.
+ */
+export function selectModeFor(query: SignalQuery): "curated" | "all" {
+  return isNarrowed(query) ? "all" : "curated";
+}
+
+/**
+ * One category in the filter directory.
+ *
+ * Categories come from the backend, which derives them from stored data, so a
+ * category the corpus has no values for is simply absent rather than shown
+ * empty. `options` is every value that category holds - no cap, and no counts:
+ * a count is only true of one particular query, and this directory is global,
+ * so a number beside a value would misdescribe the result of clicking it as
+ * soon as any other filter is combined with it.
+ */
+export interface FacetCategory {
+  id: string;
+  label: string;
+  group: string;
+  /** Where the values come from, shown in the modal so a filter is auditable. */
+  source: string;
+  options: string[];
+}
+
+/** One numeric dimension the backend can apply a floor to. */
+export interface FacetScalar {
+  id: string;
+  label: string;
+  group: string;
+  min: number;
+  max: number;
+  measured: number;
+}
+
+/** Filter options derived from the corpus's own data. */
 export interface SignalFacets {
   runId: string;
-  statuses: Record<string, number>;
-  sourceTypes: Record<string, number>;
+  /** Statuses present in the corpus, alphabetically. Names only. */
+  statuses: string[];
+  sourceTypes: string[];
   scoreMin: number;
   scoreMax: number;
   updatedMin: string | null;
   updatedMax: string | null;
   total: number;
+  categories: FacetCategory[];
+  scalars: FacetScalar[];
+  lastSyncedAt: string | null;
+  corpusVersion: string;
 }
 
 export type FeedbackAction = "confirm" | "reject" | "uncertain";
@@ -163,6 +297,8 @@ export interface SystemHealth {
   latestRun: RunInfo | null;
   lexiconLoaded: boolean;
   eventsEmitted: Record<string, number>;
+  lastSyncedAt: string | null;
+  corpusVersion: string;
 }
 
 /** One monitored source and how fresh it is. Never fabricated as "online". */

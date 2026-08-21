@@ -48,3 +48,570 @@ INFO:     127.0.0.1:55377 - "GET /signals?status=surfaced&limit=50&offset=0&sort
 INFO:     127.0.0.1:52048 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
 INFO:     127.0.0.1:51343 - "GET /signals/facets HTTP/1.1" 200 OK
 INFO:     127.0.0.1:60645 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61523 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61524 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61527 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61526 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61528 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61525 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61529 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49672 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55571 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55572 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:62525 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62528 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62529 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62526 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62527 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62530 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62531 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64635 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64636 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63960 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63961 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:57486 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57490 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57491 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57487 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57488 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57492 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52206 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49314 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49704 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54062 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53420 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53053 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2021-08-21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55491 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2025-08-20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56339 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2026-02-19 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58280 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2026-05-21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63636 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2026-07-21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53896 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2026-07-21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50204 - "GET /signals?status=suppressed_score&limit=50&offset=0&sort=score&since=2026-08-13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53438 - "GET /signals?status=all&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54507 - "GET /signals?status=all&limit=50&offset=50&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /signals?status=all&limit=50&offset=200&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63801 - "GET /signals?status=all&limit=50&offset=250&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63802 - "GET /signals?status=all&limit=50&offset=150&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54105 - "GET /signals?status=all&limit=50&offset=250&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54106 - "GET /signals?status=all&limit=50&offset=150&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56822 - "GET /signals?status=all&limit=50&offset=300&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56823 - "GET /signals?status=all&limit=50&offset=350&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49356 - "GET /signals?status=all&limit=50&offset=350&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59174 - "GET /signals?status=all&limit=50&offset=400&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59175 - "GET /signals?status=all&limit=50&offset=450&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59010 - "GET /signals?status=all&limit=50&offset=450&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64779 - "GET /signals?status=all&limit=50&offset=550&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64778 - "GET /signals?status=all&limit=50&offset=500&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62377 - "GET /signals?status=all&limit=50&offset=650&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62376 - "GET /signals?status=all&limit=50&offset=600&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58077 - "GET /signals?status=all&limit=50&offset=100&sort=score HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:51834 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51835 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51838 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51840 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51836 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51839 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51837 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53111 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54872 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58243 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62609 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55287 - "GET /signals?status=surfaced&limit=50&offset=0&sort=recent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49391 - "GET /signals?status=all&limit=50&offset=0&sort=recent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53701 - "GET /signals?status=all&limit=50&offset=50&sort=recent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63866 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52239 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51069 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51068 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50650 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50651 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59536 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59539 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59538 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59537 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51180 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55668 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56757 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55575 - "GET /signals?status=all&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64973 - "GET /signals?status=all&limit=50&offset=50&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58902 - "GET /signals?status=all&limit=50&offset=0&sort=oldest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58903 - "GET /signals?status=all&limit=50&offset=50&sort=oldest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62112 - "GET /signals?status=all&limit=50&offset=50&sort=oldest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65081 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=cancer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65082 - "GET /signals?status=all&limit=50&offset=50&sort=score&q=cancer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59206 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=cance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61799 - "GET /signals?status=all&limit=50&offset=50&sort=score&q=penic HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61798 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=penic HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64496 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=penicillin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59577 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=penicilli HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57005 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=penicill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58944 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=penici HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55576 - "GET /signals?status=all&limit=50&offset=50&sort=score&q=dolo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55575 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=dolo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55571 - "GET /signals?status=all&limit=50&offset=0&sort=score&q=dol HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58704 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53487 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63801 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60884 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60883 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60085 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55481 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55480 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55479 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53869 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63775 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59497 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59498 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54273 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58888 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49674 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49672 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55564 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53341 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64528 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56940 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56939 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56938 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55847 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55848 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51446 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52995 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59840 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58810 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63706 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63707 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55098 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55097 - "GET /signals/90fa045f-33af-b281-2b56-8a0d917d5702/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56923 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62995 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56921 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50390 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50391 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57794 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50061 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51970 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59292 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55675 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55676 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61194 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64942 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52792 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57671 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61037 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61038 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61035 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61036 - "GET /signals?status=surfaced&limit=50&offset=0&sort=score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50784 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50785 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65269 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65270 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65271 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59551 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59550 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59549 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59548 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59553 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62129 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62130 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59552 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63952 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63954 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63958 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61871 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/evidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63957 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63666 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50392 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63956 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61869 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65498 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63665 - "GET /signals/96fbae67-b602-d65d-35ff-2a4d2a407456/timeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53203 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53353 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50775 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56834 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63955 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53354 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63667 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61870 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56083 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51739 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54738 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54736 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54737 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57802 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61981 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61980 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54735 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60431 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58465 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57755 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57749 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57754 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57753 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57752 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51820 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57751 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59257 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59258 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50320 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59259 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65198 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52696 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52695 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57750 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54005 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53862 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51721 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51722 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59132 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59133 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53307 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60967 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53973 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64702 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64703 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64701 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61850 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61849 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53665 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53664 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61848 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53663 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53757 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53758 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50703 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58836 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51113 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51114 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64247 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49691 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53855 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53856 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62383 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62883 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54156 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54157 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55963 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52547 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50701 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50702 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51241 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63345 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63554 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63555 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53091 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53774 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60418 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58124 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58125 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54699 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64055 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64056 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59214 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60215 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63785 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63786 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53058 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54220 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50866 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51770 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61633 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53995 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55676 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55677 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64368 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62944 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59682 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59683 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56532 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53281 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53134 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62911 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63320 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58655 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "GET /health HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     127.0.0.1:60984 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51898 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63570 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65412 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:60913 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52395 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61782 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61781 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63377 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54709 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53626 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60790 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50068 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60791 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60793 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57720 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65472 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54522 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58685 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54836 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\shrey\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\shrey\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\shrey\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\shrey\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     connection closed
+INFO:     connection closed
+INFO:     127.0.0.1:54014 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55473 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51561 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57724 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53929 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59196 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52615 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63468 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63632 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54843 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62345 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62346 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54235 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58469 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51919 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64677 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64681 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64680 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63472 - "GET /funnel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64679 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64682 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64678 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62322 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65162 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52828 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56180 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55813 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56179 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61134 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60610 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50853 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49672 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     127.0.0.1:49690 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:60219 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59282 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53245 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64518 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52286 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53267 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59908 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59909 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50842 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52189 - "WebSocket /events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52193 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60108 - "GET /signals?status=all&limit=50&offset=0&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60109 - "GET /signals/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60572 - "GET /signals?status=all&limit=50&offset=50&sort=score&select=curated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52872 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58071 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62821 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60556 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59448 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50184 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59609 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64242 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49819 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61913 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58272 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52925 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58701 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50482 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51523 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60494 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51367 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50776 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58148 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59356 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64271 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58970 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51260 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50335 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61740 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54974 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60350 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57897 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64292 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57747 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57027 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64403 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57840 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62437 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59876 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65175 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56955 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62733 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50885 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53323 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56823 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53186 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64463 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64464 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65200 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65201 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62890 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53735 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53736 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62297 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65488 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53040 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53672 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53612 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52940 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52170 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58378 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58379 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57620 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58553 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64984 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60047 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58298 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63951 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59109 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58972 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64539 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59207 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59208 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52411 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64038 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64039 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63850 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54518 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54519 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63562 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63563 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57116 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55061 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54871 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49281 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59898 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60359 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59356 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58278 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62520 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51638 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62011 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62012 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63335 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63504 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59733 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55171 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60998 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60630 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52306 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52307 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61328 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61329 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51833 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49253 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64857 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49705 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65522 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64267 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65087 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61536 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62442 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62443 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62094 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51758 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51716 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63373 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62857 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54899 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56441 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58749 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54986 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60558 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51661 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51662 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52282 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52299 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59925 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49936 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62577 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51768 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57543 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57544 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61795 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65511 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62825 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56727 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64239 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63938 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51305 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51306 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50825 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51945 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62450 - "GET /health HTTP/1.1" 200 OK

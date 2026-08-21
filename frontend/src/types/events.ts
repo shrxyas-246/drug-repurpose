@@ -15,7 +15,8 @@ export type LiveEventType =
   | "SIGNAL_SURFACED"
   | "SIGNAL_SUPPRESSED"
   | "FEEDBACK_SUBMITTED"
-  | "RUN_COMPLETED";
+  | "RUN_COMPLETED"
+  | "CORPUS_CHANGED";
 
 export interface BaseLiveEvent {
   type: LiveEventType;
@@ -49,8 +50,23 @@ export interface SignalSuppressedEvent extends BaseLiveEvent {
   reason: string;
 }
 
+/**
+ * The stored corpus changed.
+ *
+ * Emitted by the API's corpus watcher, which is what covers a write made by
+ * something other than this process - a CLI scan, a restored database. Without
+ * it the frontend would keep serving a dataset that no longer exists.
+ */
+export interface CorpusChangedEvent extends BaseLiveEvent {
+  type: "CORPUS_CHANGED";
+  corpus_version: string;
+  last_synced_at: string | null;
+  signals: number;
+}
+
 export type LiveEvent =
   | EvidenceIngestedEvent
+  | CorpusChangedEvent
   | SignalSurfacedEvent
   | SignalSuppressedEvent
   | BaseLiveEvent;
@@ -73,6 +89,7 @@ export const EVENT_LABELS: Record<LiveEventType, string> = {
   SIGNAL_SUPPRESSED: "Candidate suppressed",
   FEEDBACK_SUBMITTED: "Feedback recorded",
   RUN_COMPLETED: "Run completed",
+  CORPUS_CHANGED: "Database updated",
 };
 
 export type ConnectionState = "connecting" | "open" | "closed" | "demo";

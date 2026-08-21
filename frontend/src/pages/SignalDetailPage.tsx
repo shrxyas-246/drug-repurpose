@@ -101,7 +101,7 @@ export function SignalDetailPage() {
         <header className="detail-head">
           <div className="detail-head__top">
             <Link to="/" className="mono">
-              ← Radar
+              ← Signals
             </Link>
             <StatusBadge
               status={suppressed ? "degraded" : "online"}

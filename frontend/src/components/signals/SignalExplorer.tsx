@@ -3,9 +3,11 @@ import { SignalControls } from "./SignalControls";
 import { SignalFeed } from "./SignalFeed";
 import { SignalSkeleton } from "./SignalSkeleton";
 import { RealtimeIndicator } from "./RealtimeIndicator";
+import { CurationSummary } from "./CurationSummary";
 import { Pagination } from "./Pagination";
 import { useSignalExplorer } from "@/hooks/useSignalExplorer";
 import type { TimestampedEvent } from "@/hooks/useWebSocket";
+import { isNarrowed } from "@/types/signal";
 import type { Funnel, RunInfo } from "@/types/signal";
 import "./controls.css";
 
@@ -15,17 +17,31 @@ interface SignalExplorerProps {
   onContextChange?: (context: { funnel: Funnel | null; run: RunInfo | null }) => void;
 }
 
+/** Events that mean stored signals changed, so the current page is stale. */
+const REFRESH_EVENTS = new Set([
+  "RUN_COMPLETED",
+  "SIGNAL_SURFACED",
+  "SIGNAL_UPDATED",
+  // Emitted by the API's corpus watcher, which is what covers a database
+  // change made by a writer outside this process.
+  "CORPUS_CHANGED",
+]);
+
 /**
  * The signal-card collection and everything that narrows it.
  *
- * This component owns search, filters, time range and pagination state. That
- * containment is the point: changing a page or a filter re-renders this
+ * This component owns status, search, filters, time range and pagination
+ * state. That containment is the point: changing any of them re-renders this
  * subtree only, so the evidence graph, event stream, source status and the
  * rest of the dashboard above and below it are untouched.
+ *
+ * Every one of those controls is a query change, and every query change is a
+ * backend request through one path in `useSignalExplorer`. There is no branch
+ * that filters the array already in the browser.
  */
 export function SignalExplorer({ events, onContextChange }: SignalExplorerProps) {
   // A realtime event bumps this token, which the explorer hook treats as
-  // "the run changed underneath you": drop the cache and refetch this page.
+  // "the corpus changed underneath you": drop the cache and refetch this page.
   const [refreshToken, setRefreshToken] = useState(0);
   const [lastEventLabel, setLastEventLabel] = useState<string>("");
   const handled = useRef<string | null>(null);
@@ -35,13 +51,7 @@ export function SignalExplorer({ events, onContextChange }: SignalExplorerProps)
   // Only events that actually change stored signals should trigger a refetch.
   // ENTITY_NORMALIZED and CANDIDATE_CREATED are progress, not new state.
   const trigger = useMemo(
-    () =>
-      events.find(
-        (entry) =>
-          entry.event.type === "RUN_COMPLETED" ||
-          entry.event.type === "SIGNAL_SURFACED" ||
-          entry.event.type === "SIGNAL_UPDATED",
-      ) ?? null,
+    () => events.find((entry) => REFRESH_EVENTS.has(entry.event.type)) ?? null,
     [events],
   );
 
@@ -52,7 +62,9 @@ export function SignalExplorer({ events, onContextChange }: SignalExplorerProps)
     setLastEventLabel(
       trigger.event.type === "RUN_COMPLETED"
         ? `run completed · ${raw.surfaced ?? 0} surfaced`
-        : `${raw.drug ?? "signal"} → ${raw.disease ?? ""}`,
+        : trigger.event.type === "CORPUS_CHANGED"
+          ? `database changed · ${Number(raw.signals ?? 0).toLocaleString()} signals`
+          : `${raw.drug ?? "signal"} → ${raw.disease ?? ""}`,
     );
     setRefreshToken((token) => token + 1);
   }, [trigger]);
@@ -62,12 +74,12 @@ export function SignalExplorer({ events, onContextChange }: SignalExplorerProps)
   }, [explorer.funnel, explorer.run, onContextChange]);
 
   const busy = explorer.mode !== "idle";
-  // An initial load has nothing to show; the others have stale-but-valid rows,
-  // which are better company than an empty column.
-  const showSkeleton =
-    explorer.mode === "initial" ||
-    explorer.mode === "filtering" ||
-    (explorer.mode === "paginating" && explorer.signals.length === 0);
+  // Any load at all draws skeletons. Leaving the previous result set on screen
+  // while a new one is computed is exactly the "stale rows presented as
+  // current" failure, and blanking the column is worse - the cards below jump
+  // up and back. Skeletons keep the card grid's geometry through every
+  // in-between state, including the short ones.
+  const showSkeleton = busy;
 
   return (
     <div>
@@ -75,34 +87,33 @@ export function SignalExplorer({ events, onContextChange }: SignalExplorerProps)
         query={explorer.query}
         facets={explorer.facets}
         total={explorer.total}
+        corpusTotal={explorer.corpusTotal}
         onChange={explorer.setQuery}
         onReset={explorer.resetQuery}
       />
 
       <RealtimeIndicator
-        active={explorer.mode === "realtime"}
+        mode={explorer.mode}
         detail={lastEventLabel}
       />
 
-      <div
-        aria-busy={busy}
-        style={{
-          // Keep stale rows readable but visibly inert while they are replaced.
-          opacity: explorer.mode === "paginating" || explorer.mode === "realtime" ? 0.55 : 1,
-          transition: "opacity var(--transition-fast)",
-        }}
-      >
+      <CurationSummary
+        curation={explorer.curation}
+        narrowed={isNarrowed(explorer.query)}
+      />
+
+      <div aria-busy={busy}>
         {showSkeleton ? (
-          <SignalSkeleton rows={5} />
+          <SignalSkeleton rows={6} />
         ) : (
           <SignalFeed
             signals={explorer.signals}
             loading={false}
             error={explorer.error}
             emptyMessage={
-              explorer.query.q || explorer.query.sourceTypes.length
-                ? "No signals match these filters."
-                : "No signals cleared the threshold in the latest run."
+              isNarrowed(explorer.query)
+                ? "No signals match this query."
+                : "No signals have been evaluated yet."
             }
           />
         )}

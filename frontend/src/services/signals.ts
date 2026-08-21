@@ -19,6 +19,9 @@ import type {
   TimelinePoint,
 } from "@/types/evidence";
 import type {
+  Curation,
+  FacetCategory,
+  FacetScalar,
   FeedbackAction,
   FeedbackEntry,
   Funnel,
@@ -28,8 +31,10 @@ import type {
   SignalListResponse,
   SignalQuery,
   SourceStatus,
+  Stratum,
   SystemHealth,
 } from "@/types/signal";
+import { selectModeFor } from "@/types/signal";
 import * as fixtures from "@/data/mockData";
 
 /* ------------------------------------------------------------ mappers -- */
@@ -92,6 +97,7 @@ export function toSignal(raw: any): Signal {
     status: raw.status ?? "candidate",
     suppressionReason: raw.suppression_reason ?? "",
     evidenceIds: Array.isArray(raw.evidence_ids) ? raw.evidence_ids : [],
+    stratum: (raw.stratum ?? "") as Stratum | "",
     breakdown: raw.breakdown
       ? {
           novelty: num(raw.breakdown.novelty),
@@ -153,6 +159,13 @@ export function buildSignalParams(
     params.set("min_enrichment", String(query.minEnrichment));
   if (query.since) params.set("since", query.since);
   if (query.until) params.set("until", query.until);
+  // Deep domain filters and numeric floors travel as repeated `kind:value`
+  // pairs, so adding a category to the backend directory needs no change here.
+  query.attrs.forEach((a) => params.append("attr", `${a.kind}:${a.value}`));
+  query.scalars.forEach((s) => params.append("min", `${s.field}:${s.min}`));
+  // Derived, never chosen by the caller: a narrowed query returns everything
+  // it matched, an unnarrowed one gets the curated working set.
+  params.set("select", selectModeFor(query));
   return params;
 }
 
@@ -162,7 +175,27 @@ export function signalQueryKey(query: SignalQuery): string {
     ...query,
     q: query.q.trim().toLowerCase(),
     sourceTypes: [...query.sourceTypes].sort(),
+    // Filter order is not part of the query's identity: picking two genes in
+    // the other order is the same question and must hit the same cache entry.
+    attrs: query.attrs
+      .map((a) => `${a.kind}:${a.value}`)
+      .sort(),
+    scalars: query.scalars.map((s) => `${s.field}:${s.min}`).sort(),
+    select: selectModeFor(query),
   });
+}
+
+function toCuration(raw: any): Curation | null {
+  if (!raw) return null;
+  return {
+    mode: raw.mode ?? "curated",
+    matched: num(raw.matched),
+    selected: num(raw.selected),
+    target: num(raw.target),
+    recentScoreFloor: num(raw.recent_score_floor),
+    strata: raw.strata ?? {},
+    explanation: raw.explanation ?? {},
+  };
 }
 
 export async function fetchSignalPage(
@@ -179,6 +212,10 @@ export async function fetchSignalPage(
   return {
     run: toRun(raw.run),
     funnel: raw.funnel ? toFunnel(raw.funnel) : null,
+    curation: toCuration(raw.curation),
+    corpusTotal: num(raw.corpus_total),
+    lastSyncedAt: raw.last_synced_at ?? null,
+    corpusVersion: raw.corpus_version ?? "",
     count: num(raw.count),
     total: num(raw.total, num(raw.count)),
     limit: num(raw.limit, limit),
@@ -195,13 +232,34 @@ export async function fetchFacets(): Promise<SignalFacets | null> {
     const raw = await request<any>("/signals/facets");
     return {
       runId: raw.run_id ?? "",
-      statuses: raw.statuses ?? {},
-      sourceTypes: raw.source_types ?? {},
+      statuses: Array.isArray(raw.statuses) ? raw.statuses : [],
+      sourceTypes: Array.isArray(raw.source_types) ? raw.source_types : [],
       scoreMin: num(raw.score_min),
       scoreMax: num(raw.score_max, 100),
       updatedMin: raw.updated_min ?? null,
       updatedMax: raw.updated_max ?? null,
       total: num(raw.total),
+      categories: (raw.categories ?? []).map(
+        (c: any): FacetCategory => ({
+          id: c.id,
+          label: c.label ?? c.id,
+          group: c.group ?? "Other",
+          source: c.source ?? "",
+          options: (c.options ?? []).map(String),
+        }),
+      ),
+      scalars: (raw.scalars ?? []).map(
+        (x: any): FacetScalar => ({
+          id: x.id,
+          label: x.label ?? x.id,
+          group: x.group ?? "Other",
+          min: num(x.min),
+          max: num(x.max, 100),
+          measured: num(x.measured),
+        }),
+      ),
+      lastSyncedAt: raw.last_synced_at ?? null,
+      corpusVersion: raw.corpus_version ?? "",
     };
   } catch {
     return null;
@@ -227,6 +285,8 @@ const EMPTY_QUERY_LOCAL: SignalQuery = {
   since: null,
   until: null,
   sort: "score",
+  attrs: [],
+  scalars: [],
 };
 
 export async function fetchSignal(
@@ -287,6 +347,8 @@ export async function fetchHealth(): Promise<SystemHealth> {
     latestRun: toRun(raw.latest_run),
     lexiconLoaded: Boolean(raw.lexicon_loaded),
     eventsEmitted: raw.events_emitted ?? {},
+    lastSyncedAt: raw.last_synced_at ?? null,
+    corpusVersion: raw.corpus_version ?? "",
   };
 }
 

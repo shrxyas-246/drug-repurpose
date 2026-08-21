@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { FilterModal } from "./FilterModal";
+import { StatusNav, STATUS_LABELS } from "./StatusNav";
 import type { SignalFacets, SignalQuery, SignalSort } from "@/types/signal";
 import "./controls.css";
 
@@ -8,6 +9,7 @@ interface SignalControlsProps {
   query: SignalQuery;
   facets: SignalFacets | null;
   total: number;
+  corpusTotal: number;
   onChange: (patch: Partial<SignalQuery>) => void;
   onReset: () => void;
 }
@@ -32,6 +34,8 @@ const SORTS: Array<{ value: SignalSort; label: string }> = [
   { value: "score_asc", label: "Score ↑" },
   { value: "recent", label: "Newest" },
   { value: "oldest", label: "Oldest" },
+  { value: "evidence", label: "Most evidence" },
+  { value: "enrichment", label: "Most enriched" },
 ];
 
 function sinceFor(days: number | null): string | null {
@@ -41,16 +45,35 @@ function sinceFor(days: number | null): string | null {
   return date.toISOString().slice(0, 10);
 }
 
+/** Which range slot a `since` value corresponds to, so the two stay in step. */
+function rangeIndexFor(since: string | null): number {
+  if (!since) return 0;
+  const days = Math.round(
+    (Date.now() - new Date(since).getTime()) / 86_400_000,
+  );
+  let best = 0;
+  let bestGap = Infinity;
+  RANGES.forEach((range, index) => {
+    if (range.days === null) return;
+    const gap = Math.abs(range.days - days);
+    if (gap < bestGap) {
+      bestGap = gap;
+      best = index;
+    }
+  });
+  return best;
+}
+
 export function SignalControls({
   query,
   facets,
   total,
+  corpusTotal,
   onChange,
   onReset,
 }: SignalControlsProps) {
   const [text, setText] = useState(query.q);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [rangeIndex, setRangeIndex] = useState(0);
 
   // Debounce the search box. Typing must not fire a request per keystroke, but
   // the field itself has to stay responsive, so local text and committed query
@@ -66,31 +89,53 @@ export function SignalControls({
     setText((current) => (query.q === "" && current !== "" ? "" : current));
   }, [query.q]);
 
+  // The range control reads from the query rather than owning its own index,
+  // so a status view that sets a window (Active) moves the slider too.
+  const rangeIndex = rangeIndexFor(query.since);
+
+  const categoryLabel = useMemo(() => {
+    const map = new Map<string, string>();
+    facets?.categories.forEach((c) => map.set(c.id, c.label));
+    facets?.scalars.forEach((s) => map.set(s.id, s.label));
+    return map;
+  }, [facets]);
+
   const activeFilters = useMemo(() => {
     const chips: Array<{ key: string; label: string; clear: Partial<SignalQuery> }> = [];
-    if (query.status !== "surfaced") {
+    if (query.status !== "all") {
       chips.push({
         key: "status",
-        label: `status: ${query.status.replace(/_/g, " ")}`,
-        clear: { status: "surfaced" },
+        label: `status: ${STATUS_LABELS[query.status] ?? query.status.replace(/_/g, " ")}`,
+        clear: { status: "all" },
       });
     }
+    query.attrs.forEach((attr) =>
+      chips.push({
+        key: `attr-${attr.kind}-${attr.value}`,
+        label: `${categoryLabel.get(attr.kind) ?? attr.kind}: ${attr.value}`,
+        clear: {
+          attrs: query.attrs.filter(
+            (a) => !(a.kind === attr.kind && a.value === attr.value),
+          ),
+        },
+      }),
+    );
+    query.scalars.forEach((scalar) =>
+      chips.push({
+        key: `scalar-${scalar.field}`,
+        label: `${categoryLabel.get(scalar.field) ?? scalar.field} ≥ ${scalar.min}`,
+        clear: {
+          scalars: query.scalars.filter((s) => s.field !== scalar.field),
+        },
+      }),
+    );
     query.sourceTypes.forEach((source) =>
       chips.push({
         key: `source-${source}`,
         label: `source: ${source}`,
-        clear: {
-          sourceTypes: query.sourceTypes.filter((s) => s !== source),
-        },
+        clear: { sourceTypes: query.sourceTypes.filter((s) => s !== source) },
       }),
     );
-    if (query.minScore !== null) {
-      chips.push({
-        key: "minScore",
-        label: `score ≥ ${query.minScore}`,
-        clear: { minScore: null },
-      });
-    }
     if (query.minEnrichment !== null) {
       chips.push({
         key: "minEnrichment",
@@ -106,10 +151,17 @@ export function SignalControls({
       });
     }
     return chips;
-  }, [query]);
+  }, [query, categoryLabel]);
+
+  const clearAll = () => {
+    setText("");
+    onReset();
+  };
 
   return (
     <>
+      <StatusNav query={query} facets={facets} onChange={onChange} />
+
       <div className="controls">
         <div className="controls__search">
           <span className="controls__search-icon" aria-hidden="true">
@@ -119,8 +171,8 @@ export function SignalControls({
             className="controls__search-input"
             type="search"
             value={text}
-            placeholder="Search drug or disease…"
-            aria-label="Search signals by drug or disease"
+            placeholder="Search drug, disease, gene, MeSH term, journal, trial id…"
+            aria-label="Search signals"
             onChange={(event) => setText(event.target.value)}
           />
           {text && (
@@ -149,11 +201,9 @@ export function SignalControls({
             value={rangeIndex}
             aria-label="Time range for signal activity"
             aria-valuetext={RANGES[rangeIndex].label}
-            onChange={(event) => {
-              const index = Number(event.target.value);
-              setRangeIndex(index);
-              onChange({ since: sinceFor(RANGES[index].days) });
-            }}
+            onChange={(event) =>
+              onChange({ since: sinceFor(RANGES[Number(event.target.value)].days) })
+            }
           />
           <span className="time-range__value">{RANGES[rangeIndex].label}</span>
         </div>
@@ -174,9 +224,7 @@ export function SignalControls({
           className="controls__select"
           value={query.sort}
           aria-label="Sort signals"
-          onChange={(event) =>
-            onChange({ sort: event.target.value as SignalSort })
-          }
+          onChange={(event) => onChange({ sort: event.target.value as SignalSort })}
         >
           {SORTS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -186,7 +234,10 @@ export function SignalControls({
         </select>
 
         <span className="controls__count">
-          {total.toLocaleString()} matching
+          {total.toLocaleString()} in view
+          {corpusTotal > 0 && (
+            <> · {corpusTotal.toLocaleString()} evaluated</>
+          )}
         </span>
       </div>
 
@@ -209,11 +260,7 @@ export function SignalControls({
             type="button"
             className="chip__remove"
             style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)" }}
-            onClick={() => {
-              setText("");
-              setRangeIndex(0);
-              onReset();
-            }}
+            onClick={clearAll}
           >
             clear all
           </button>
@@ -225,11 +272,7 @@ export function SignalControls({
         query={query}
         facets={facets}
         onApply={onChange}
-        onReset={() => {
-          setText("");
-          setRangeIndex(0);
-          onReset();
-        }}
+        onReset={clearAll}
         onClose={() => setFiltersOpen(false)}
       />
     </>

@@ -151,3 +151,41 @@
   color: var(--color-text-muted);
   max-width: 62ch;
 }
+
+/* ------------------------------------------------------ sync readout ---- */
+
+/* The stored time of the last successful corpus change. It is deliberately
+   textual rather than a badge: it is a fact to be read, not a status light. */
+.navbar__sync {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  cursor: help;
+}
+
+@media (min-width: 900px) {
+  .navbar__sync {
+    display: flex;
+  }
+}
+
+.navbar__sync-label {
+  font-size: 10px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.navbar__sync-value {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* A failed check leaves the timestamp alone and marks it stale, rather than
+   pretending the system just synced. */
+.navbar__sync--stale .navbar__sync-label,
+.navbar__sync--stale .navbar__sync-value {
+  color: var(--color-warning);
+}

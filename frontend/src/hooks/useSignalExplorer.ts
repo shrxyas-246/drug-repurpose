@@ -5,8 +5,11 @@ import {
   signalQueryKey,
 } from "@/services/signals";
 import type {
+  AttributeFilter,
+  Curation,
   Funnel,
   RunInfo,
+  ScalarFilter,
   Signal,
   SignalFacets,
   SignalQuery,
@@ -29,13 +32,13 @@ interface CacheEntry {
   total: number;
   funnel: Funnel | null;
   run: RunInfo | null;
+  curation: Curation | null;
+  corpusTotal: number;
+  lastSyncedAt: string | null;
+  corpusVersion: string;
 }
 
-interface ExplorerState {
-  signals: Signal[];
-  total: number;
-  funnel: Funnel | null;
-  run: RunInfo | null;
+interface ExplorerState extends CacheEntry {
   mode: LoadMode;
   error: string | null;
 }
@@ -45,6 +48,10 @@ const INITIAL: ExplorerState = {
   total: 0,
   funnel: null,
   run: null,
+  curation: null,
+  corpusTotal: 0,
+  lastSyncedAt: null,
+  corpusVersion: "",
   mode: "initial",
   error: null,
 };
@@ -53,14 +60,15 @@ const INITIAL: ExplorerState = {
  * Owns everything about the signal-card collection: query, page, cache.
  *
  * Deliberately one hook rather than several pieces of component state. Search,
- * filters, time range and pagination have to be applied together and in a
- * fixed order (filter, then page), so they share a single source of truth and
- * a single request path.
+ * status, filters, time range and pagination have to be applied together and
+ * in a fixed order (narrow, then select, then page), so they share a single
+ * source of truth and a single request path. Every one of them changes
+ * `query`, and every change to `query` is a backend request - there is no
+ * path in this hook that narrows an already-loaded array.
  *
- * Caching keeps the current page plus its two neighbours resident - about 150
- * records - so stepping back and forth between adjacent pages is instant and
- * costs no request. It is bounded on purpose: the whole dataset is not pulled
- * down to make paging feel fast.
+ * Caching keeps pages of the *current* query resident so stepping back and
+ * forth between adjacent pages is instant and costs no request. It is bounded
+ * on purpose, and any corpus change drops it entirely.
  */
 export function useSignalExplorer(refreshToken = 0) {
   const [query, setQueryState] = useState<SignalQuery>(EMPTY_QUERY);
@@ -70,17 +78,14 @@ export function useSignalExplorer(refreshToken = 0) {
 
   const cache = useRef(new Map<string, CacheEntry>());
   // Monotonic request id. A response whose id is older than the newest request
-  // is dropped: without this, a slow page-1 response can land after page-2 and
-  // silently replace it.
+  // is dropped: without this, a slow filter-A response can land after filter-B
+  // and silently replace it.
   const sequence = useRef(0);
   const inFlight = useRef<AbortController | null>(null);
   const previousKey = useRef(signalQueryKey(EMPTY_QUERY));
 
   const queryKey = useMemo(() => signalQueryKey(query), [query]);
-  const cacheKeyFor = useCallback(
-    (key: string, at: number) => `${key}@${at}`,
-    [],
-  );
+  const cacheKeyFor = useCallback((key: string, at: number) => `${key}@${at}`, []);
 
   /** Fetch without touching state - used for prefetching neighbours. */
   const warm = useCallback(
@@ -95,6 +100,10 @@ export function useSignalExplorer(refreshToken = 0) {
           total: page.total,
           funnel: page.funnel,
           run: page.run,
+          curation: page.curation,
+          corpusTotal: page.corpusTotal,
+          lastSyncedAt: page.lastSyncedAt,
+          corpusVersion: page.corpusVersion,
         });
       } catch {
         /* a failed prefetch is invisible by design; the real load will retry */
@@ -122,19 +131,25 @@ export function useSignalExplorer(refreshToken = 0) {
       setState((prev) => ({ ...prev, mode, error: null }));
 
       try {
-        const page = await fetchSignalPage(
-          query,
-          PAGE_SIZE,
-          at,
-          controller.signal,
-        );
+        const page = await fetchSignalPage(query, PAGE_SIZE, at, controller.signal);
         if (id !== sequence.current) return;      // a newer request won
         const entry: CacheEntry = {
           signals: page.signals,
           total: page.total,
           funnel: page.funnel,
           run: page.run,
+          curation: page.curation,
+          corpusTotal: page.corpusTotal,
+          lastSyncedAt: page.lastSyncedAt,
+          corpusVersion: page.corpusVersion,
         };
+        // A response that reports a different corpus than the cached pages
+        // were fetched against invalidates them: they describe a world that no
+        // longer exists.
+        const known = [...cache.current.values()][0];
+        if (known && known.corpusVersion !== entry.corpusVersion) {
+          cache.current.clear();
+        }
         cache.current.set(cacheKey, entry);
         setState({ ...entry, mode: "idle", error: null });
       } catch (error) {
@@ -142,8 +157,7 @@ export function useSignalExplorer(refreshToken = 0) {
         setState((prev) => ({
           ...prev,
           mode: "idle",
-          error:
-            error instanceof Error ? error.message : "Unable to load signals",
+          error: error instanceof Error ? error.message : "Unable to load signals",
         }));
       }
     },
@@ -160,7 +174,7 @@ export function useSignalExplorer(refreshToken = 0) {
       // under their own key - but the view must return to page one, because
       // offset 400 of a filtered set usually does not exist.
       setOffset(0);
-      void load(0, state.signals.length ? "filtering" : "initial");
+      void load(0, "filtering");
       return;
     }
     void load(offset, state.signals.length ? "paginating" : "initial");
@@ -176,8 +190,8 @@ export function useSignalExplorer(refreshToken = 0) {
     if (prev >= 0) void warm(queryKey, prev);
   }, [state.mode, state.total, state.error, offset, queryKey, warm]);
 
-  // A realtime event invalidates every cached page: the run changed underneath
-  // us, so previously fetched pages describe a stale world.
+  // A realtime event invalidates every cached page: the corpus changed
+  // underneath us, so previously fetched pages describe a stale world.
   useEffect(() => {
     if (refreshToken === 0) return;
     cache.current.clear();
@@ -198,6 +212,34 @@ export function useSignalExplorer(refreshToken = 0) {
 
   const resetQuery = useCallback(() => setQueryState(EMPTY_QUERY), []);
 
+  /** Add or remove one domain filter without disturbing the rest. */
+  const toggleAttr = useCallback((attr: AttributeFilter) => {
+    setQueryState((prev) => {
+      const present = prev.attrs.some(
+        (a) => a.kind === attr.kind && a.value === attr.value,
+      );
+      return {
+        ...prev,
+        attrs: present
+          ? prev.attrs.filter(
+              (a) => !(a.kind === attr.kind && a.value === attr.value),
+            )
+          : [...prev.attrs, attr],
+      };
+    });
+  }, []);
+
+  /** Set or clear one numeric floor. `null` removes it entirely. */
+  const setScalar = useCallback((field: string, min: number | null) => {
+    setQueryState((prev) => {
+      const rest = prev.scalars.filter((s) => s.field !== field);
+      return {
+        ...prev,
+        scalars: min === null ? rest : [...rest, { field, min } as ScalarFilter],
+      };
+    });
+  }, []);
+
   const page = Math.floor(offset / PAGE_SIZE) + 1;
   const pageCount = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
 
@@ -206,6 +248,8 @@ export function useSignalExplorer(refreshToken = 0) {
     query,
     setQuery,
     resetQuery,
+    toggleAttr,
+    setScalar,
     facets,
     offset,
     page,
@@ -215,8 +259,7 @@ export function useSignalExplorer(refreshToken = 0) {
     hasPrevious: offset > 0,
     goNext: () => setOffset((o) => o + PAGE_SIZE),
     goPrevious: () => setOffset((o) => Math.max(0, o - PAGE_SIZE)),
-    goToPage: (target: number) =>
-      setOffset(Math.max(0, (target - 1) * PAGE_SIZE)),
+    goToPage: (target: number) => setOffset(Math.max(0, (target - 1) * PAGE_SIZE)),
     reload: () => {
       cache.current.clear();
       void load(offset, "realtime", false);

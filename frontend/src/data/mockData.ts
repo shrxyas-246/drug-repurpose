@@ -64,6 +64,7 @@ function makeSignal(over: Partial<Signal> & { id: string }): Signal {
     status: "surfaced",
     suppressionReason: "",
     evidenceIds: ["demo-ev-1", "demo-ev-2", "demo-ev-3"],
+    stratum: "best_historical",
     breakdown: {
       novelty: 12.5,
       biologicalRelevance: 73.6,
@@ -208,6 +209,20 @@ export function demoSignalList(status: string): SignalListResponse {
       notes: [DEMO_NOTICE],
     },
     funnel,
+    // The fixture set is small enough that every record is in the working set,
+    // so the accounting is one stratum rather than a fabricated blend.
+    curation: {
+      mode: "curated",
+      matched: filtered.length,
+      selected: filtered.length,
+      target: filtered.length,
+      recentScoreFloor: 45,
+      strata: { best_historical: filtered.length },
+      explanation: { best_historical: "highest scoring signals of any age" },
+    },
+    corpusTotal: signals.length,
+    lastSyncedAt: new Date().toISOString(),
+    corpusVersion: "demo",
     count: filtered.length,
     total: filtered.length,
     limit: 50,
@@ -220,16 +235,8 @@ export function demoSignalList(status: string): SignalListResponse {
 }
 
 export function demoFacets() {
-  const sources: Record<string, number> = {};
-  signals.forEach((s) =>
-    s.sourceTypes.forEach((t) => {
-      sources[t] = (sources[t] ?? 0) + 1;
-    }),
-  );
-  const statuses: Record<string, number> = {};
-  signals.forEach((s) => {
-    statuses[s.status] = (statuses[s.status] ?? 0) + 1;
-  });
+  const sources = unique(signals.flatMap((s) => s.sourceTypes));
+  const statuses = unique(signals.map((s) => s.status));
   return {
     runId: "demo-run",
     statuses,
@@ -239,7 +246,73 @@ export function demoFacets() {
     updatedMin: "2003-01-09T00:00:00Z",
     updatedMax: "2003-12-01T00:00:00Z",
     total: signals.length,
+    // The directory is built from the fixtures themselves, for the same reason
+    // the live one is built from stored data: a filter with nothing behind it
+    // is worse than no filter. Values only - see FilterModal on why there are
+    // no counts here.
+    categories: [
+      {
+        id: "drug",
+        label: "Drug",
+        group: "Therapeutic",
+        source: "normalized drug entity (RxNorm)",
+        options: unique(signals.map((s) => s.drugName)),
+      },
+      {
+        id: "disease",
+        label: "Disease / indication",
+        group: "Indication",
+        source: "normalized disease entity (MONDO)",
+        options: unique(signals.map((s) => s.diseaseName)),
+      },
+      {
+        id: "source_type",
+        label: "Evidence type",
+        group: "Evidence",
+        source: "source type of the supporting records",
+        options: sources,
+      },
+      {
+        id: "gene",
+        label: "Gene / target",
+        group: "Mechanism",
+        source: "genes extracted from the pair's evidence",
+        options: unique(evidence.flatMap((e) => e.entities.genes)),
+      },
+      {
+        id: "venue",
+        label: "Journal / registry",
+        group: "Evidence",
+        source: "publication venue of the supporting records",
+        options: unique(evidence.map((e) => e.venue).filter(Boolean)),
+      },
+    ],
+    scalars: [
+      {
+        id: "score",
+        label: "Signal score",
+        group: "Confidence",
+        min: Math.min(...signals.map((s) => s.score)),
+        max: Math.max(...signals.map((s) => s.score)),
+        measured: signals.length,
+      },
+      {
+        id: "n_evidence",
+        label: "Supporting documents",
+        group: "Evidence",
+        min: Math.min(...signals.map((s) => s.evidenceIds.length)),
+        max: Math.max(...signals.map((s) => s.evidenceIds.length)),
+        measured: signals.length,
+      },
+    ],
+    lastSyncedAt: new Date().toISOString(),
+    corpusVersion: "demo",
   };
+}
+
+/** Distinct values, alphabetically - the shape the facet directory uses. */
+function unique(values: string[]): string[] {
+  return [...new Set(values)].sort((a, b) => a.localeCompare(b));
 }
 
 export function demoSignal(id: string) {
@@ -280,6 +353,8 @@ export function demoHealth(): SystemHealth {
     },
     lexiconLoaded: true,
     eventsEmitted: {},
+    lastSyncedAt: new Date().toISOString(),
+    corpusVersion: "demo",
   };
 }
 

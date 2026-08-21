@@ -183,11 +183,18 @@ class TestFacets:
         assert "literature" in facets["source_types"]
         assert facets["score_max"] >= facets["score_min"]
 
-    def test_facet_counts_match_a_filtered_query(self, store):
+    def test_every_offered_status_returns_something(self, store):
+        """The directory lists values, not counts - see storage/db.signal_facets.
+
+        A count is only true of one query, so the directory stopped carrying
+        them. What must still hold is that every status it offers is one the
+        corpus really contains, so clicking it is never a dead option.
+        """
         facets = store.signal_facets()
-        for status, count in facets["statuses"].items():
+        assert facets["statuses"]
+        for status in facets["statuses"]:
             _, total = store.signals(status=status, limit=1)
-            assert total == count, f"{status} facet disagrees with query"
+            assert total > 0, f"{status} is offered but matches nothing"
 
 
 @pytest.fixture

@@ -3,3 +3,163 @@
 
   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5180[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://172.17.79.44:[1m5180[22m/[39m
+[2m1:10:52 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/global.css[22m
+[2m1:10:52 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/evidence.css[22m
+[2m1:11:39 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/EvidenceGraphPlaceholder.tsx[22m
+[2m1:13:05 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/evidence.css[22m
+[2m1:13:05 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/EvidenceTimeline.tsx[22m
+[2m1:13:05 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/EvidenceDetails.tsx[22m
+[2m1:13:42 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/SignalDetailPage.tsx[22m
+[2m1:15:19 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DemoPage.tsx, /src/pages/HomePage.tsx, /src/pages/SignalDetailPage.tsx, /src/components/feedback/FeedbackControls.tsx[22m
+[2m1:15:19 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DemoPage.tsx, /src/pages/HomePage.tsx, /src/pages/SignalDetailPage.tsx, /src/components/feedback/FeedbackControls.tsx[22m
+[2m1:21:01 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HomePage.tsx[22m
+[2m1:21:48 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HomePage.tsx[22m
+[2m1:23:53 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+[2m1:23:53 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+[2m1:23:53 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+[2m1:23:54 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:23:54 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:23:54 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:23:57 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:23:57 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:23:57 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:24:02 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:24:02 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:24:02 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:24:11 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:24:11 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m1:24:11 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: connect ECONNREFUSED 127.0.0.1:8123
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+[2m2:44:32 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalExplorer.tsx[22m
+[2m2:45:06 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DemoPage.tsx, /src/pages/HomePage.tsx, /src/pages/SignalDetailPage.tsx, /src/components/feedback/FeedbackControls.tsx, /src/components/signals/SignalExplorer.tsx[22m
+[2m2:45:50 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DemoPage.tsx, /src/pages/HomePage.tsx, /src/pages/SignalDetailPage.tsx, /src/components/feedback/FeedbackControls.tsx, /src/components/signals/SignalExplorer.tsx[22m
+[2m2:46:26 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalExplorer.tsx[22m
+[2m2:47:49 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/FilterModal.tsx[22m
+[2m2:48:25 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalControls.tsx[22m
+[2m2:49:11 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.tsx[22m
+[2m2:49:40 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalExplorer.tsx[22m
+[2m2:49:40 am[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "./CurationSummary" from "src/components/signals/SignalExplorer.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/shrey/OneDrive/Desktop/aggregator/frontend/src/components/signals/SignalExplorer.tsx[39m:6:32
+[33m  21 |  import { SignalSkeleton } from "./SignalSkeleton";
+  22 |  import { RealtimeIndicator } from "./RealtimeIndicator";
+  23 |  import { CurationSummary } from "./CurationSummary";
+     |                                   ^
+  24 |  import { Pagination } from "./Pagination";
+  25 |  import { useSignalExplorer } from "@/hooks/useSignalExplorer";[39m
+      at TransformPluginContext._formatError (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+[2m2:49:40 am[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "./CurationSummary" from "src/components/signals/SignalExplorer.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/shrey/OneDrive/Desktop/aggregator/frontend/src/components/signals/SignalExplorer.tsx[39m:6:32
+[33m  21 |  import { SignalSkeleton } from "./SignalSkeleton";
+  22 |  import { RealtimeIndicator } from "./RealtimeIndicator";
+  23 |  import { CurationSummary } from "./CurationSummary";
+     |                                   ^
+  24 |  import { Pagination } from "./Pagination";
+  25 |  import { useSignalExplorer } from "@/hooks/useSignalExplorer";[39m
+      at TransformPluginContext._formatError (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+[2m2:49:40 am[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "./CurationSummary" from "src/components/signals/SignalExplorer.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/shrey/OneDrive/Desktop/aggregator/frontend/src/components/signals/SignalExplorer.tsx[39m:6:32
+[33m  21 |  import { SignalSkeleton } from "./SignalSkeleton";
+  22 |  import { RealtimeIndicator } from "./RealtimeIndicator";
+  23 |  import { CurationSummary } from "./CurationSummary";
+     |                                   ^
+  24 |  import { Pagination } from "./Pagination";
+  25 |  import { useSignalExplorer } from "@/hooks/useSignalExplorer";[39m
+      at TransformPluginContext._formatError (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+[2m2:49:40 am[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "./CurationSummary" from "src/components/signals/SignalExplorer.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/shrey/OneDrive/Desktop/aggregator/frontend/src/components/signals/SignalExplorer.tsx[39m:6:32
+[33m  21 |  import { SignalSkeleton } from "./SignalSkeleton";
+  22 |  import { RealtimeIndicator } from "./RealtimeIndicator";
+  23 |  import { CurationSummary } from "./CurationSummary";
+     |                                   ^
+  24 |  import { Pagination } from "./Pagination";
+  25 |  import { useSignalExplorer } from "@/hooks/useSignalExplorer";[39m
+      at TransformPluginContext._formatError (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 8)
+      at async TransformPluginContext.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///C:/Users/shrey/OneDrive/Desktop/aggregator/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+[2m2:49:54 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HomePage.tsx[22m
+[2m2:50:06 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/RealtimeIndicator.tsx[22m
+[2m2:51:00 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/controls.css[22m
+[2m2:51:00 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/layout.css[22m
+[2m2:51:17 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalCard.tsx[22m
+[2m2:51:59 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/EvidenceGraphPlaceholder.tsx[22m
+[2m2:52:24 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/evidence/evidence.css[22m
+[2m2:53:06 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/EventStream.tsx[22m
+[2m4:40:43 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+[2m4:40:43 am[22m [31m[1m[vite][22m[39m [31mws proxy error:[39m
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+[2m10:39:35 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.tsx[22m
+[2m10:39:35 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/SignalDetailPage.tsx[22m
+[2m10:39:35 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mindex.html[22m
+[2m10:40:46 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalExplorer.tsx, /src/components/signals/CurationSummary.tsx, /src/components/signals/SignalCard.tsx[22m
+[2m10:41:06 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DemoPage.tsx, /src/pages/HomePage.tsx, /src/pages/SignalDetailPage.tsx, /src/components/feedback/FeedbackControls.tsx, /src/components/signals/SignalExplorer.tsx, /src/components/layout/Navbar.tsx[22m
+[2m10:41:29 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/StatusNav.tsx[22m
+[2m10:42:41 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/FilterModal.tsx[22m
+[2m10:43:11 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DemoPage.tsx, /src/pages/HomePage.tsx, /src/pages/SignalDetailPage.tsx, /src/components/feedback/FeedbackControls.tsx, /src/components/signals/SignalExplorer.tsx, /src/components/layout/Navbar.tsx[22m
+[2m10:43:41 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/controls.css[22m
+[2m10:43:41 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/signals/SignalExplorer.tsx[22m

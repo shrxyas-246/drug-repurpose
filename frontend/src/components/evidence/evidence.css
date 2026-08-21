@@ -148,15 +148,26 @@
   overflow: hidden;
 }
 
-.evidence-visualization__header {
+/* Centred message for the loading and empty states. The graph used to carry a
+   permanent header strip that restated node and relation names above the
+   canvas; it duplicated what the graph itself shows, so it is gone rather than
+   hidden. */
+.evidence-graph__status {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-text-muted);
+}
+
+/* Shown only while an edge is hovered, naming that one relationship. */
+.evidence-graph__relation {
   position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
+  bottom: var(--space-4);
   right: var(--space-4);
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
   z-index: 2;
+  max-width: 60%;
+  text-align: right;
+  color: var(--color-text-secondary);
   pointer-events: none;
 }
 
@@ -176,6 +187,13 @@
 .evidence-graph__edge--active {
   stroke: var(--color-interactive);
   stroke-width: 1.6;
+}
+
+/* Second degree and beyond: still drawn, deliberately quiet. Highlighting them
+   is what made a small graph look entirely selected. */
+.evidence-graph__edge--dim {
+  stroke: var(--color-border);
+  opacity: 0.45;
 }
 
 /* Wide invisible companion line: a 1px stroke is far too thin to hover. */
@@ -231,10 +249,6 @@
   opacity: 1;
 }
 
-.evidence-graph__node--active .evidence-graph__node-label {
-  fill: var(--color-text-primary);
-}
-
 .evidence-graph__legend {
   position: absolute;
   bottom: var(--space-4);
@@ -262,14 +276,6 @@
   border-radius: var(--radius-pill);
 }
 
-.evidence-graph__placeholder-note {
-  position: absolute;
-  bottom: var(--space-4);
-  right: var(--space-4);
-  z-index: 2;
-  text-align: right;
-  max-width: 240px;
-}
 
 /* --------------------------------------------------------- inspector --- */
 

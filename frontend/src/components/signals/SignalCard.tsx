@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { SourceChips } from "./SourceChips";
 import type { Signal } from "@/types/signal";
+import { STRATUM_LABELS } from "@/types/signal";
 import "./signals.css";
+import "./controls.css";
 
 interface SignalCardProps {
   signal: Signal;
@@ -41,6 +43,16 @@ export function SignalCard({ signal, index, isNew = false }: SignalCardProps) {
             {suppressed ? signal.status.replace(/_/g, " ") : "Emerging repurposing signal"}
           </span>
           <SourceChips sources={signal.sourceTypes} />
+          {/* Why this record is in the working set at all. Shown per card so
+              the blend is checkable rather than asserted in a summary. */}
+          {signal.stratum && (
+            <span className="stratum-tag" title="Why this signal is in the working set">
+              <span
+                className={`stratum-tag__dot curation__swatch--${signal.stratum}`}
+              />
+              {STRATUM_LABELS[signal.stratum]}
+            </span>
+          )}
         </div>
 
         <h3 className="signal-card__title">

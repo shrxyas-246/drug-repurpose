@@ -494,3 +494,277 @@
   color: var(--color-text-secondary);
   line-height: 1.5;
 }
+
+/* --------------------------------------------------------- status nav --- */
+
+/* Status is navigation, not a filter: it sits in the header where it can be
+   reached in one click, and each item is a query patch that goes through the
+   same refetch path as everything else. */
+.status-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.status-nav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.status-nav__item:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.status-nav__item--active {
+  color: var(--color-text-inverse);
+  background: var(--color-interactive);
+  border-color: var(--color-interactive);
+}
+
+/* Placeholder pills while the status list is fetched, so the controls row
+   holds its height instead of collapsing and snapping back. */
+.status-nav__skeleton {
+  height: 28px;
+  border-radius: var(--radius-pill);
+}
+
+.modal__category-skeleton {
+  height: 12px;
+  margin: var(--space-4) var(--space-5);
+}
+
+.modal__option-skeleton {
+  height: 14px;
+  margin: var(--space-4) 0;
+}
+
+/* ------------------------------------------------------ curation bar ---- */
+
+.curation {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.curation__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.curation__note {
+  opacity: 0.7;
+}
+
+.curation__bar {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+  margin: var(--space-3) 0;
+}
+
+.curation__segment {
+  flex-basis: 0;
+  border-radius: var(--radius-pill);
+}
+
+.curation__segment--recent_quality,
+.curation__swatch--recent_quality {
+  background: var(--color-interactive);
+}
+
+.curation__segment--best_historical,
+.curation__swatch--best_historical {
+  background: var(--color-node-disease);
+}
+
+.curation__segment--mid_period,
+.curation__swatch--mid_period {
+  background: var(--color-node-gene);
+}
+
+.curation__segment--top_up,
+.curation__swatch--top_up {
+  background: var(--color-neutral);
+}
+
+.curation__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.curation__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: help;
+}
+
+.curation__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+}
+
+.curation__legend-count {
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------- filter directory modal --- */
+
+.modal--wide {
+  width: min(1040px, 100%);
+  max-height: min(720px, 92vh);
+}
+
+/* The applied set stays on screen while more filters are added, so combining
+   them is visible rather than something to hold in your head. */
+.modal__applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.chip__kind {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: var(--tracking-mono);
+}
+
+.modal__clear {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mono);
+}
+
+.modal__categories {
+  min-width: 0;
+}
+
+.modal__category-group {
+  padding-bottom: var(--space-3);
+}
+
+.modal__category-group-label {
+  display: block;
+  padding: var(--space-3) var(--space-5) var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.modal__category-count {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.modal__source-note {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  line-height: 1.5;
+}
+
+.modal__filter-search {
+  width: 100%;
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.modal__filter-search:focus {
+  outline: none;
+  border-color: var(--color-interactive);
+}
+
+.modal__scalar {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal__scalar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.modal__scalar-range {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 720px) {
+  .modal__category-group {
+    display: flex;
+    padding-bottom: 0;
+  }
+  .modal__category-group-label {
+    display: none;
+  }
+}
+
+/* A realtime refetch is a different event from a filter change and says so. */
+.realtime-bar--live {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent);
+}
+
+/* ------------------------------------------------------ stratum tag ----- */
+
+.stratum-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stratum-tag__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
